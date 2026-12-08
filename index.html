@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New Me 2027</title>
-<meta name="claude:search" content="A free, private health planner for a new-year fresh start. Enter height, weight, age and goal to get a daily calorie target, a flexible weekly calorie plan, a step and gym commitment, and a week-by-week projection of when you reach your goal weight. Deep teal and lime design with a live weight-journey chart, milestones, motivational lines and strength-training longevity facts, and a pledge snapshot image to save. No data is stored.
-<meta name="description" content="Free 2027 health planner: your daily calories, steps and gym days, a flexible weekly plan, and the week you'll reach your goal. No sign-up, no data stored.">
+<meta name="claude:search" content="A free, private health planner for a new-year fresh start. Choose to lose, maintain or gain weight, enter your birthday, height and weight, pick a goal inside the NHS healthy weight range, then set daily calories, steps, gym visits, sports and sleep to see your daily energy balance and the week you reach your goal. Deep teal and lime design with a live journey chart, weekly calorie planner, milestones and a pledge snapshot image. No data is stored.">
+<meta name="description" content="Free 2027 health planner: lose, maintain or gain weight. Your BMR, daily calories, steps, gym, sport and sleep, and the week you'll reach your goal. No sign-up, no data stored.">
 <meta name="theme-color" content="#0f3d3e">
 <link rel="canonical" href="https://farrukhxeeshan.github.io/new-me-2027/">
 <meta property="og:type" content="website">
@@ -32,8 +32,8 @@
    IDEA: a training plan card you pin to the fridge on 1 January.
    PICTURE: the live weight-journey line from today to your goal, with milestone flags.
    COLOUR and TYPE: deep teal field, lime for progress, coral for the goal; Archivo 800 + Inter.
-   LAYOUT: hero = inputs + result + chart; then commitments, week plan, journey, strength, deeper insights. */
-:root{color-scheme:light dark;--bg:light-dark(#f6f7f2,#0c1413);--ink:light-dark(#132120,#e8efe9);--mute:light-dark(#566463,#9fb0ae);--card:light-dark(#fff,#14201f);--line:light-dark(#dfe4dd,#24332f);--deep:light-dark(#0f3d3e,#0a2a2b);--lime:#c6f432;--coral:#ff6b4a;--soft:light-dark(#eef3e4,#18261f)}
+   LAYOUT: hero = goal type + body + goal slider + result; then energy, promises, week, journey, strength, pledge. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f2,#0c1413);--ink:light-dark(#132120,#e8efe9);--mute:light-dark(#566463,#9fb0ae);--card:light-dark(#fff,#14201f);--line:light-dark(#dfe4dd,#24332f);--deep:light-dark(#0f3d3e,#0a2a2b);--lime:#c6f432;--coral:#ff6b4a;--soft:light-dark(#eef3e4,#18261f);--hi:light-dark(#0f3d3e,#c6f432)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -45,6 +45,14 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .small{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;font-weight:600;font-size:15px;padding:4px 6px;line-height:1.2}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+.seg button small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.field{display:grid;gap:4px;font-size:14px;font-weight:600}
+.field input,.field select{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg)}
+.warn{background:var(--coral);color:#1b0b06;border-radius:12px;padding:12px 14px;font-weight:500}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -53,32 +61,32 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offs
 <style>
 .hero{background:var(--deep);color:#f2f7ef}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.brand{font-family:Archivo;font-weight:800;font-size:18px;letter-spacing:-.01em}.brand small{font-family:Inter;font-weight:400;font-size:13px;opacity:.7;margin-left:6px}
-.priv{font-size:13px;opacity:.75}
+.brand{font-family:Archivo;font-weight:800;font-size:18px}.brand small{font-family:Inter;font-weight:400;font-size:13px;opacity:.7;margin-left:6px}
+.priv{font-size:13px;opacity:.8}
 .hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.02em}
 .hero h1 span{color:var(--lime)}
 .hero .sub{opacity:.85;max-width:56ch;margin:12px 0 28px;font-size:17px}
-.hgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
-@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hgrid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:880px){.hgrid{grid-template-columns:minmax(0,1fr)}}
 .form{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;display:grid;gap:14px;box-shadow:0 18px 40px #0003}
-.form label{display:grid;gap:4px;font-size:14px;font-weight:600}
-.form input,.form select{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg)}
+.q{font-family:Archivo;font-weight:800;font-size:17px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px}
-.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;font-weight:600;font-size:15px}
-.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
 .imp-only{display:none}.imp .imp-only{display:grid}.imp .met-only{display:none}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:500}.check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--deep)}
+.goalbox{background:var(--soft);border-radius:14px;padding:14px;display:grid;gap:8px}
+.goalbox .gv{font-family:Archivo;font-weight:800;font-size:30px;line-height:1}
+.goalbox input[type=range]{width:100%;height:40px;accent-color:var(--deep)}
+.rng{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 .result{display:grid;gap:16px}
 .big{font-family:Archivo;font-weight:800;font-size:clamp(30px,4.6vw,52px);line-height:1.05;text-wrap:balance}
 .big em{font-style:normal;color:var(--lime)}
-.why{opacity:.85;margin:0}
+.why{opacity:.88;margin:0}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi{background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:12px 14px}
-.kpi b{display:block;font-family:Archivo;font-size:clamp(22px,2.6vw,30px);font-weight:800;white-space:nowrap}
+.kpi b{display:block;font-family:Archivo;font-size:clamp(21px,2.5vw,28px);font-weight:800;white-space:nowrap}
 .kpi span{font-size:13px;opacity:.8}
 .hero .fig{min-height:280px;background:#00000022;border-radius:16px}
-.warn{background:var(--coral);color:#1b0b06;border-radius:12px;padding:12px 14px;font-weight:500}
 .quote{margin-top:26px;border-top:1px solid #ffffff22;padding-top:18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .quote p{font-family:Archivo;font-weight:600;font-size:clamp(18px,2.2vw,24px);margin:0;transition:opacity .4s;max-width:60ch}
 .ghost{border:1px solid #ffffff44;background:transparent;color:inherit;border-radius:999px;min-height:44px;padding:0 16px}
@@ -87,27 +95,40 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offs
  <div class="wrap">
   <div class="top"><div class="brand">Dear Future Me<small>by Farrukh</small></div><div class="priv">Free · No data is stored or sent anywhere</div></div>
   <h1>2027: the <span>new me</span> plan.</h1>
-  <p class="sub">Tell us where you are today. We'll show you how much to eat, how much to move, and the week you'll arrive.</p>
+  <p class="sub">Tell us where you are today. We'll show what your body burns, how much to eat, how much to move, and the week you'll arrive.</p>
   <div class="hgrid">
    <form class="form" id="form" autocomplete="off">
-    <div class="seg" role="group" aria-label="Units"><button type="button" data-u="met" aria-pressed="true">kg · cm</button><button type="button" data-u="imp" aria-pressed="false">st · ft</button></div>
-    <div class="seg" role="group" aria-label="Sex"><button type="button" data-sex="m" aria-pressed="true">Male</button><button type="button" data-sex="f" aria-pressed="false">Female</button></div>
+    <div class="q">What do you want in 2027?</div>
+    <div class="seg" role="group" aria-label="Goal type"><button type="button" data-mode="lose">Lose weight</button><button type="button" data-mode="maintain">Maintain</button><button type="button" data-mode="gain">Gain weight</button></div>
     <div class="pair">
-     <label>Age<input id="age" type="number" inputmode="numeric" min="18" max="90" value="35"></label>
-     <label class="met-only">Height (cm)<input id="hcm" type="number" inputmode="decimal" value="175"></label>
-     <div class="imp-only pair" style="gap:6px"><label>Height ft<input id="hft" type="number" inputmode="numeric"></label><label>in<input id="hin" type="number" inputmode="numeric"></label></div>
+     <div class="seg" role="group" aria-label="Sex"><button type="button" data-sex="m">Male</button><button type="button" data-sex="f">Female</button></div>
+     <div class="seg" role="group" aria-label="Units"><button type="button" data-u="met">kg·cm</button><button type="button" data-u="imp">st·ft</button></div>
     </div>
-    <label class="met-only">Weight today (kg)<input id="wkg" type="number" inputmode="decimal" step="0.1" value="100"></label>
-    <div class="imp-only pair"><label>Weight st<input id="wst" type="number" inputmode="numeric"></label><label>lb<input id="wlb" type="number" inputmode="decimal"></label></div>
-    <label class="met-only">Goal weight (kg)<input id="gkg" type="number" inputmode="decimal" step="0.1" value="85"></label>
-    <div class="imp-only pair"><label>Goal st<input id="gst" type="number" inputmode="numeric"></label><label>lb<input id="glb" type="number" inputmode="decimal"></label></div>
-    <label>Start date<input id="start" type="date" value="2027-01-01"></label>
+    <label class="field"><span>Date of birth <span class="small" id="ageTxt" style="font-weight:400"></span></span><input id="dob" type="date" value="1990-06-15"></label>
+    <label class="field met-only">Height (cm)<input id="hcm" type="number" inputmode="decimal" value="175"></label>
+    <div class="imp-only pair"><label class="field">Height ft<input id="hft" type="number" inputmode="numeric"></label><label class="field">in<input id="hin" type="number" inputmode="numeric"></label></div>
+    <label class="field met-only">Weight today (kg)<input id="wkg" type="number" inputmode="decimal" step="0.1" value="100"></label>
+    <div class="imp-only pair"><label class="field">Weight st<input id="wst" type="number" inputmode="numeric"></label><label class="field">lb<input id="wlb" type="number" inputmode="decimal"></label></div>
+    <label class="check"><input type="checkbox" id="bg"><span>My family background is South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean <span class="small">(the NHS uses a lower healthy range)</span></span></label>
+    <div class="goalbox" id="goalbox">
+     <div class="small" id="rangeTxt"></div>
+     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-weight:600">Your goal</span><span class="gv" id="goalVal"></span></div>
+     <input type="range" id="goalR" step="0.5" aria-label="Goal weight within healthy range">
+     <div class="rng"><span id="rLo"></span><span id="rHi"></span></div>
+     <label class="check"><input type="checkbox" id="gCustom"><span>I want a different goal weight</span></label>
+     <div id="customBox" hidden>
+      <label class="field met-only">Goal weight (kg)<input id="gkg" type="number" inputmode="decimal" step="0.1"></label>
+      <div class="imp-only pair"><label class="field">Goal st<input id="gst" type="number" inputmode="numeric"></label><label class="field">lb<input id="glb" type="number" inputmode="decimal"></label></div>
+     </div>
+    </div>
+    <label class="field">Start date<input id="start" type="date" value="2027-01-01"></label>
     <p class="small" style="margin:0">Filled with example numbers. Change them to yours.</p>
    </form>
    <div class="result" id="result">
     <div class="big" id="big">…</div>
     <p class="why" id="why"></p>
     <div class="kpis" id="kpis"></div>
+    <div id="rateWarn"></div>
     <div class="fig" id="chartBox"><svg id="chart" role="img" aria-label="Projected weight week by week"></svg></div>
     <div class="small" style="color:#d7e4dd" id="legend"></div>
    </div>
@@ -117,48 +138,94 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offs
 </header>
 
 <style>
-.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.egrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.egrid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px;align-content:start}
 .card h3{font-size:20px}
+.stack{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--soft)}
+.stack i{display:block;height:100%;transition:width .3s}
+.erow{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.erow b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{width:14px;height:14px;border-radius:4px}
+.etotal{display:flex;justify-content:space-between;font-family:Archivo;font-weight:800;font-size:20px;padding-top:8px}
+.kc{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px;align-items:center}
+.kc button{height:56px;border-radius:14px;border:1px solid var(--line);background:var(--soft);font-size:26px;font-weight:700}
+.kc input{height:56px;text-align:center;font-family:Archivo;font-weight:800;font-size:28px;border:2px solid var(--deep);border-radius:14px;background:var(--bg);width:100%}
+.gap{border-radius:14px;padding:14px;background:var(--soft);font-size:15px}
+.gap b{font-family:Archivo;font-size:22px;color:var(--hi)}
+.link{background:none;border:0;color:var(--hi);text-decoration:underline;font-weight:600;padding:8px 0;min-height:44px;text-align:left}
+</style>
+<section class="band" id="energy">
+ <div class="wrap">
+  <h2>Your daily energy, in and out</h2>
+  <p class="lede">Your BMR is what your body burns lying still all day. Everything you commit to below adds on top. The gap between what you eat and what you burn is what moves the scale: about 7,700 kcal for 1 kg of body fat.</p>
+  <div class="egrid">
+   <div class="card">
+    <h3>What you burn each day</h3>
+    <div class="stack" id="stack" aria-hidden="true"></div>
+    <div id="erows"></div>
+    <div class="etotal"><span>Total burn</span><span id="burnTot"></span></div>
+   </div>
+   <div class="card">
+    <h3>What you eat each day</h3>
+    <div class="seg" role="group" aria-label="Pace" id="paceSeg"></div>
+    <div class="kc"><button type="button" id="kMinus" aria-label="100 kcal less">−</button><input id="kcal" type="number" inputmode="numeric" step="10" aria-label="Daily calories"><button type="button" id="kPlus" aria-label="100 kcal more">+</button></div>
+    <div class="small" id="sugTxt"></div>
+    <div class="gap" id="gapTxt"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .val{font-family:Archivo;font-weight:800;font-size:38px;line-height:1}
 .val small{font-family:Inter;font-size:15px;font-weight:500;color:var(--mute)}
 input[type=range]{width:100%;accent-color:var(--deep);height:44px}
 .impact{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
-.impact b{color:light-dark(#0f3d3e,var(--lime))}
-.meter{height:14px;background:var(--soft);border-radius:99px;position:relative;overflow:hidden}
-.meter i{position:absolute;inset:0 auto 0 0;background:var(--deep);border-radius:99px;transition:width .3s}
-:root[data-theme=dark] .meter i{background:var(--lime)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .meter i{background:var(--lime)}}
-.zone{position:absolute;top:0;bottom:0;border-left:2px dashed var(--coral);border-right:2px dashed var(--coral)}
-.paceSeg button{flex-direction:column;display:flex;align-items:center;padding:6px 2px;line-height:1.2}
-.paceSeg button small{font-weight:400;font-size:13px;opacity:.8}
+.impact b{color:var(--hi)}
+.sp{display:grid;grid-template-columns:minmax(0,1.4fr) 76px 76px 92px 44px;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
+.sp .field{font-size:13px;font-weight:500}
+.sp button{height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:20px}
+@media(max-width:560px){.sp{grid-template-columns:repeat(3,minmax(0,1fr)) 44px}.sp .field:first-child{grid-column:1/-1}}
+.add{min-height:46px;border-radius:999px;border:1px dashed var(--hi);background:transparent;color:var(--hi);font-weight:600;padding:0 18px;justify-self:start}
+.sleepq{display:flex;gap:6px}.sleepq i{flex:1;height:10px;border-radius:99px;background:var(--soft)}.sleepq i.on{background:var(--hi)}
 </style>
 <section class="band" id="commit">
  <div class="wrap">
-  <h2>Three promises to yourself</h2>
-  <p class="lede">Pick a pace, commit your daily steps and your gym days. Everything above updates as you move the sliders.</p>
+  <h2>Your promises to yourself</h2>
+  <p class="lede">Move these and watch your goal date change. Your food stays the same, so you can see exactly what each habit is worth.</p>
   <div class="cgrid">
    <div class="card">
-    <h3>1. Your pace</h3>
-    <div class="seg paceSeg" role="group" aria-label="Pace">
-     <button type="button" data-p="0.5" aria-pressed="false">Gentle<small>0.5%/wk</small></button>
-     <button type="button" data-p="0.75" aria-pressed="true">Steady<small>0.75%/wk</small></button>
-     <button type="button" data-p="1" aria-pressed="false">Ambitious<small>1%/wk</small></button>
-    </div>
-    <div class="impact" id="paceTxt"></div>
-   </div>
-   <div class="card">
-    <h3>2. Daily steps</h3>
+    <h3>Daily steps</h3>
     <div class="val" id="stepsVal"></div>
-    <input id="steps" type="range" min="2000" max="15000" step="500" value="8000" aria-label="Daily steps">
+    <input id="steps" type="range" min="2000" max="20000" step="500" value="8000" aria-label="Daily steps">
     <div class="impact" id="stepsTxt"></div>
    </div>
    <div class="card">
-    <h3>3. Gym days a week</h3>
+    <h3>Gym visits</h3>
     <div class="val" id="gymVal"></div>
-    <input id="gym" type="range" min="0" max="6" step="1" value="3" aria-label="Strength sessions per week">
+    <input id="gymN" type="range" min="0" max="7" step="1" value="3" aria-label="Gym visits per week">
+    <div class="pair">
+     <label class="field">Usual visit length (min)<input id="gymMin" type="number" inputmode="numeric" value="60" min="10" max="240"></label>
+     <label class="field">Effort<select id="gymInt"><option value="light">Light</option><option value="mod" selected>Moderate</option><option value="hard">Hard</option></select></label>
+    </div>
+    <label class="field">Calories per visit <span class="small" style="font-weight:400">(estimated; type your watch's number to override)</span><input id="gymOv" type="number" inputmode="numeric" placeholder=""></label>
     <div class="impact" id="gymTxt"></div>
+   </div>
+   <div class="card">
+    <h3>Sports and other activity</h3>
+    <div id="sports"></div>
+    <button class="add" id="addSport" type="button">+ Add a sport session</button>
+    <div class="impact" id="sportTxt"></div>
+   </div>
+   <div class="card">
+    <h3>Sleep</h3>
+    <div class="val" id="sleepVal"></div>
+    <input id="sleep" type="range" min="4" max="10" step="0.5" value="7.5" aria-label="Hours of sleep a night">
+    <div class="sleepq" id="sleepQ" aria-hidden="true"></div>
+    <div class="impact" id="sleepTxt"></div>
    </div>
   </div>
  </div>
@@ -176,7 +243,7 @@ input[type=range]{width:100%;accent-color:var(--deep);height:44px}
 .day button{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700;font-size:20px}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:0 14px}
-.meals{display:grid;gap:8px}.meal{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
+.meal{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
 .meal span:last-child{font-weight:600;white-space:nowrap}
 #planMsg{min-height:1.5em;color:var(--coral);font-weight:500}
 </style>
@@ -191,26 +258,26 @@ input[type=range]{width:100%;accent-color:var(--deep);height:44px}
   </div>
   <div class="wk">
    <div><div class="days" id="days"></div><p id="planMsg" aria-live="polite"></p></div>
-   <div class="card"><h3 id="mealTitle">Monday on a plate</h3><div class="meals" id="meals"></div><div class="impact" id="protein"></div></div>
+   <div class="card"><h3 id="mealTitle"></h3><div id="meals"></div><div class="impact" id="protein"></div></div>
   </div>
  </div>
 </section>
 
 <style>
-.jl{display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.jr{display:grid;grid-template-columns:70px minmax(0,1fr) 90px 80px;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center}
+.jl{display:grid;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.jr{display:grid;grid-template-columns:70px minmax(0,1fr) 96px 84px;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center}
 .jr:last-child{border-bottom:0}
 .jr .n{font-family:Archivo;font-weight:800}
 .jr .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .jr.ms{background:light-dark(#f2fbd9,#1c2a12)}
-.tag{display:block;font-size:13px;color:light-dark(#0f3d3e,var(--lime));font-weight:600}
-@media(max-width:520px){.jr{grid-template-columns:52px minmax(0,1fr) 74px}.jr .lost{display:none}}
+.tag{display:block;font-size:13px;color:var(--hi);font-weight:600}
+@media(max-width:520px){.jr{grid-template-columns:52px minmax(0,1fr) 78px}.jr .lost{display:none}}
 .more{margin-top:14px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 18px}
 </style>
 <section class="band" id="journey">
  <div class="wrap">
   <h2>Week by week, what you'll achieve</h2>
-  <p class="lede">Highlighted weeks are milestones worth celebrating. Re-weigh weekly at the same time of day: single days bounce, the trend is what counts.</p>
+  <p class="lede" id="jLede">Highlighted weeks are milestones worth celebrating. Weigh weekly at the same time of day: single days bounce, the trend is what counts.</p>
   <div class="jl" id="jl"></div>
   <button class="more" id="more" type="button">Show every week</button>
  </div>
@@ -223,7 +290,6 @@ input[type=range]{width:100%;accent-color:var(--deep);height:44px}
 @media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
 .fact{border:1px solid #ffffff26;border-radius:16px;padding:18px;background:#ffffff0d}
 .fact b{display:block;font-family:Archivo;font-size:34px;font-weight:800;color:var(--lime);line-height:1.1;margin-bottom:6px}
-.str a{color:var(--lime)}
 .sline{display:flex;gap:8px;margin:22px 0 6px;flex-wrap:wrap}
 .dot{width:44px;height:44px;border-radius:12px;border:1px solid #ffffff40;display:grid;place-items:center;font-weight:700;font-size:14px}
 .dot.on{background:var(--lime);color:#132120;border-color:var(--lime)}
@@ -231,32 +297,21 @@ input[type=range]{width:100%;accent-color:var(--deep);height:44px}
 <section class="band str" id="strength">
  <div class="wrap">
   <h2>Muscle is your pension for old age</h2>
-  <p class="lede">Losing weight without lifting can cost you muscle. Lifting while you lose keeps it, and muscle is what lets you carry shopping, climb stairs and get up off the floor at 80.</p>
+  <p class="lede">Losing weight without lifting can cost you muscle. Lifting while you lose or gain keeps it, and muscle is what lets you carry shopping, climb stairs and get up off the floor at 80.</p>
   <div class="sline" id="sline" aria-label="Your gym days this week"></div>
   <p id="strTxt" style="margin:6px 0 18px"></p>
   <div class="sgrid">
    <div class="fact"><b>10–20%</b>lower risk of dying from any cause was linked to just 30–60 minutes a week of muscle-strengthening, in a 2022 review of 16 studies.</div>
    <div class="fact"><b>2 days</b>a week of strength work for all major muscle groups is the NHS adult guideline, alongside 150 minutes of moderate activity.</div>
-   <div class="fact"><b>3–8%</b>of muscle is commonly lost per decade from your 30s if you don't train, speeding up after 60. Training slows this a lot, at any age.</div>
+   <div class="fact"><b>7–9 hours</b>of sleep is the NHS guide for adults. In a dieting study, short sleepers lost the same weight but far less of it was fat.</div>
   </div>
   <p class="small" style="color:#bcd0c8;margin-top:16px">Studies show links, not guarantees. Sources at the bottom of the page.</p>
  </div>
 </section>
 
 <style>
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
-summary{cursor:pointer;padding:16px 18px;font-weight:600;min-height:44px;list-style-position:inside}
-details>div{padding:0 18px 16px;color:var(--mute);max-width:75ch}
-footer{border-top:1px solid var(--line)}
-footer a{color:inherit}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--deep);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;gap:10px;font-size:14px;transform:translateY(110%);transition:transform .3s;z-index:5;padding-bottom:max(10px,env(safe-area-inset-bottom))}
-.sticky.show{transform:none}.sticky b{color:var(--lime)}
-</style>
-<style>
 .pledge{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:860px){.pledge{grid-template-columns:minmax(0,1fr)}}
-.pledge label{display:grid;gap:4px;font-weight:600;font-size:14px}
-.pledge input{height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);width:100%}
 .btn{min-height:48px;border:0;border-radius:999px;background:var(--deep);color:#fff;font-weight:600;padding:0 22px}
 .btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .snap{background:var(--soft);border-radius:18px;min-height:200px;display:grid;place-items:center;padding:14px;text-align:center;color:var(--mute)}
@@ -268,7 +323,7 @@ footer a{color:inherit}
   <p class="lede">Happy with your plan? Turn it into an image to keep as your phone wallpaper, stick on the fridge or share with someone who'll keep you honest.</p>
   <div class="pledge">
    <div class="card">
-    <label>Your name (optional, only appears on the image)<input id="pname" type="text" maxlength="28" autocomplete="off" placeholder="e.g. Sam"></label>
+    <label class="field">Your name (optional, only appears on the image)<input id="pname" type="text" maxlength="28" autocomplete="off" placeholder="e.g. Sam"></label>
     <button class="btn" id="mkSnap" type="button">Create my snapshot</button>
     <button class="btn alt" id="cpPlan" type="button">Copy my plan as text</button>
     <button class="btn alt" id="shareSite" type="button">Share this planner with a friend</button>
@@ -279,15 +334,24 @@ footer a{color:inherit}
  </div>
 </section>
 
+<style>
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;padding:16px 18px;font-weight:600;min-height:44px;list-style-position:inside}
+details>div{padding:0 18px 16px;color:var(--mute);max-width:75ch}
+footer{border-top:1px solid var(--line)}footer a{color:inherit}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--deep);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;gap:10px;font-size:14px;transform:translateY(110%);transition:transform .3s;z-index:5;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.sticky.show{transform:none}.sticky b{color:var(--lime)}
+</style>
 <section class="band" id="more-info">
  <div class="wrap">
   <h2>For the curious</h2>
   <p class="lede">Everything above is enough to start. Open these if you like to know the why.</p>
   <details><summary>How your numbers are worked out</summary><div id="how"></div></details>
-  <details><summary>Protein: the quiet hero of fat loss</summary><div>Protein keeps you full and, together with strength training, helps the weight you lose come from fat rather than muscle. This plan aims for about 1.6 g per kg of your goal weight each day. Easy wins: eggs, Greek yoghurt, chicken, fish, lentils, beans, tofu, milk.</div></details>
-  <details><summary>Why the scale sometimes lies</summary><div>Salt, carbs, hormones, a late meal or a hard gym session can move the scale 1–2 kg overnight. Week one often drops fast (mostly water); later weeks slow down. Use your weekly average and judge every four weeks, not every morning.</div></details>
-  <details><summary>Plateaus and the 4-week check-in</summary><div>As you get lighter you burn a little less, so the same food gives a smaller deficit. This plan lowers your target slightly every four weeks to account for it. If your average hasn't moved for three weeks, add 1,000 daily steps or trim 100 kcal, before anything drastic.</div></details>
-  <details><summary>Sleep, stress and hunger</summary><div>Short sleep tends to raise appetite and cravings. Aim for 7–9 hours and a regular bedtime. A walk after meals helps digestion and adds steps without feeling like exercise.</div></details>
+  <details><summary>Your healthy weight range</summary><div>The NHS and NICE describe a healthy weight as a BMI of 18.5 to 24.9 for most adults. For people from South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean backgrounds, health risks start at a lower BMI, so overweight begins at 23. BMI doesn't know how much of you is muscle: a very muscular person can sit above the range and be healthy. Waist size helps too: aim for a waist under half your height.</div></details>
+  <details><summary>Why sleep matters for your goal</summary><div>Short sleep raises the hunger hormone ghrelin and makes cravings harder to resist. In a controlled dieting study, people eating the same calories lost similar weight with 5.5 or 8.5 hours in bed, but with short sleep much less of that weight was fat and more was muscle. Aim for 7–9 hours, a regular bedtime and a dark, cool room.</div></details>
+  <details><summary>Protein: the quiet hero</summary><div>Protein keeps you full and, with strength training, makes sure the weight you lose is fat and the weight you gain is muscle. This planner gives you a personal range: 1.0–1.2 g per kg for everyday health, 1.2–1.6 g while losing weight, 1.6–2.0 g if you train regularly, and 1.6–2.2 g when building muscle. If you're losing weight it uses your goal weight, so bigger bodies aren't told to eat huge amounts. The UK minimum for adults is about 0.75 g per kg. If you have kidney disease, ask your GP first. Easy wins: eggs, Greek yoghurt, chicken, fish, lentils, beans, tofu, milk.</div></details>
+  <details><summary>Why the scale sometimes lies</summary><div>Salt, carbs, hormones, a late meal or a hard gym session can move the scale 1–2 kg overnight. Week one often moves fast (mostly water). Use your weekly average and judge every four weeks, not every morning.</div></details>
+  <details><summary>Plateaus and the 4-week check-in</summary><div>As your weight changes, so does what you burn. The projection assumes you come back every 4 weeks and nudge your calories so the daily gap stays the same. If your average hasn't moved for three weeks, add 1,000 daily steps or adjust by 100 kcal before anything drastic.</div></details>
   <details><summary>Who should talk to a doctor first</summary><div>This planner is for healthy adults. Speak to your GP before following it if you are pregnant or breastfeeding, under 18, have diabetes, heart, kidney or other long-term conditions, take regular medication, or have a history of eating difficulties. Never go below the calorie floors shown here without medical supervision.</div></details>
  </div>
 </section>
@@ -296,7 +360,7 @@ footer a{color:inherit}
  <div class="wrap small">
   <p><b>No data is stored.</b> Everything is calculated on your own device. Nothing you type is saved, tracked or sent anywhere, and it's all gone when you close the page. Your snapshot image exists only when you save it yourself.</p>
   <p><b>Educational, not medical advice.</b> Projections are estimates from standard formulas; real bodies vary.</p>
-  <p>Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/35228201/">Momma et al., Br J Sports Med 2022</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35247352/">Paluch et al., Lancet Public Health 2022</a> · <a href="https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/">NHS physical activity guidelines</a> · Mifflin–St Jeor equation (1990) for resting energy.</p>
+  <p>Sources: <a href="https://www.nhs.uk/conditions/obesity/diagnosis/">NHS: obesity and BMI</a> · <a href="https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity">NICE NG246 BMI thresholds</a> · <a href="https://pacompendium.com/">2024 Compendium of Physical Activities</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20921542/">Nedeltcheva et al., Ann Intern Med 2010 (sleep)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35228201/">Momma et al., Br J Sports Med 2022</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35247352/">Paluch et al., Lancet Public Health 2022</a> · <a href="https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/">NHS activity guidelines</a> · Mifflin–St Jeor equation (1990) for BMR.</p>
   <p>Dear Future Me, by Farrukh</p>
  </div>
 </footer>
@@ -305,164 +369,226 @@ footer a{color:inherit}
 <script>
 {
 const $=id=>document.getElementById(id);
-const KEY='newme2027';
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],DAYF=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-const QUOTES=["You don't need a new life. You need a new Tuesday, repeated.","Miss a day if you must. Never miss two.","Strong at 40 is a gift to yourself at 80.","Small deficit, big patience, huge result.","The scale measures weight. Your habits measure you.","Every walk is a vote for the person you're becoming.","Progress loves boring consistency.","Muscle is the pension your body actually pays out.","Future you is watching. Make them proud.","Start where you are. Use what you have. Walk."];
-let S={units:'met',sex:'m',age:35,hcm:175,wkg:100,goal:85,start:'2027-01-01',pace:0.75,steps:8000,gym:3,plan:[0,0,0,0,0,0,0],sel:0};
-const save=()=>{}; /* deliberately nothing: no data is stored */
-const r10=x=>Math.round(x/10)*10,fmtN=x=>Math.round(x).toLocaleString('en-GB');
+const QUOTES=["You don't need a new life. You need a new Tuesday, repeated.","Miss a day if you must. Never miss two.","Strong at 40 is a gift to yourself at 80.","Small gap, big patience, huge result.","The scale measures weight. Your habits measure you.","Every walk is a vote for the person you're becoming.","Progress loves boring consistency.","Muscle is the pension your body actually pays out.","Future you is watching. Make them proud.","Sleep is training too. Go to bed."];
+/* MET values, 2024 Adult Compendium of Physical Activities (rounded general-effort values) */
+const SPORTS={cricket:['Cricket',5.0],football:['Football',7.0],swimming:['Swimming',7.0],squash:['Squash',7.3],tennis:['Tennis',7.3],badminton:['Badminton',5.5],padel:['Padel',6.0],basketball:['Basketball',6.5],running:['Running',9.0],cycling:['Cycling',7.0],other:['Other',5.0]};
+const GYM_MET={light:3.5,mod:5.0,hard:6.0};
+const KCAL_PER_KG=7700;
+const S={mode:'lose',units:'met',sex:'m',dob:'1990-06-15',hcm:175,wkg:100,bg:false,goal:83,goalAuto:true,gCustom:false,start:'2027-01-01',paceL:0.75,paceG:0.25,steps:8000,gymN:3,gymMin:60,gymInt:'mod',gymOv:0,sports:[{t:'football',min:60,n:1,kcal:0}],sleep:7.5,kcal:0,kcalManual:false,plan:[0,0,0,0,0,0,0],sel:0};
+const r10=x=>Math.round(x/10)*10,fmtN=x=>Math.round(x).toLocaleString('en-GB'),h2=()=>(S.hcm/100)**2;
 const floorK=()=>S.sex==='m'?1500:1200;
-const bmr=w=>10*w+6.25*S.hcm-5*S.age+(S.sex==='m'?5:-161);
-const stepK=(st,w)=>Math.max(0,st-3000)*0.0005*w;
-const gymK=g=>g*220/7;
-const bmi=w=>w/((S.hcm/100)**2);
-const fmtW=kg=>{if(S.units==='met')return kg.toFixed(1)+' kg';const lb=kg/0.453592;const st=Math.floor(lb/14);return st+' st '+Math.round(lb-st*14)+' lb'};
+const parseD=s=>{const [y,m,d]=(s||'2027-01-01').split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const age=()=>{const b=parseD(S.dob),t=new Date();let a=t.getFullYear()-b.getFullYear();if(t.getMonth()<b.getMonth()||(t.getMonth()===b.getMonth()&&t.getDate()<b.getDate()))a--;return a};
+const bmr=w=>10*w+6.25*S.hcm-5*age()+(S.sex==='m'?5:-161);
+const bmi=w=>w/h2();
+const upBMI=()=>S.bg?22.9:24.9;
+const range=()=>[Math.ceil(18.5*h2()*2)/2,Math.floor(upBMI()*h2()*2)/2];
+const fmtW=kg=>{if(S.units==='met')return kg.toFixed(1)+' kg';const lb=Math.abs(kg)/0.453592;let st=Math.floor(lb/14),l=Math.round(lb-st*14);if(l===14){st++;l=0}return(kg<0?'−':'')+st+' st '+l+' lb'};
 const fmtD=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-const parseD=s=>{const [y,m,d]=(s||'2027-01-01').split('-').map(Number);return new Date(y,m-1,d)};
 const addW=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+7*n);
-function target(w){const base=bmr(w)*1.2+gymK(S.gym);const def=Math.min(1000,S.pace/100*w*7700/7);return Math.max(floorK(),r10(base-def))}
-function project(steps,gym){let w=S.wkg,k=target(w),out=[{i:0,w}],hit=null;
- for(let i=0;i<156;i++){if(i%4===0)k=target(w);const tdee=bmr(w)*1.2+gymK(gym)+stepK(steps,w);w-=Math.max(0,(tdee-k)*7/7700);
-  if(w<=S.goal){out.push({i:i+1,w:S.goal});hit=i+1;break}out.push({i:i+1,w})}
- return{pts:out,hit}}
+/* activity burns (net of resting, so they add on top of BMR) */
+const stepK=(st,w)=>Math.max(0,st-3000)*0.0005*w;
+const gymVisit=w=>S.gymOv>0?S.gymOv:(GYM_MET[S.gymInt]-1)*w*S.gymMin/60;
+const sportVisit=(s,w)=>s.kcal>0?s.kcal:(SPORTS[s.t][1]-1)*w*s.min/60;
+function burn(w,a){a=a||{steps:S.steps,gym:S.gymN,sport:1};const b=bmr(w),life=b*0.2,st=stepK(a.steps,w),gy=a.gym*gymVisit(w)/7,sp=a.sport?S.sports.reduce((t,s)=>t+s.n*sportVisit(s,w)/7,0):0;return{b,life,st,gy,sp,tot:b+life+st+gy+sp}}
+const pace=()=>S.mode==='lose'?S.paceL:S.mode==='gain'?S.paceG:0;
+function suggested(){const w=S.wkg,T=burn(w).tot,d=Math.min(1000,pace()/100*w*KCAL_PER_KG/7);
+ if(S.mode==='lose')return Math.max(floorK(),r10(T-d));if(S.mode==='gain')return r10(T+d);return r10(T)}
+function defGoal(){const [lo,hi]=range(),w=S.wkg,r=x=>Math.round(x*2)/2;
+ if(S.mode==='lose')return w>hi?hi:Math.max(lo,r(w*0.95));
+ if(S.mode==='gain')return w<lo?r(20*h2()):r(w*1.05);return r(w)}
+/* projection: same daily gap kept, re-checked every 4 weeks */
+function project(a){let w=S.wkg;const gap0=burn(w,a).tot-S.kcal,out=[{i:0,w,k:S.kcal}],dir=S.mode==='lose'?-1:S.mode==='gain'?1:0;let hit=null,k=S.kcal;
+ const N=dir?156:26;
+ for(let i=0;i<N;i++){if(i%4===0&&i)k=Math.max(floorK(),r10(burn(w,a).tot-gap0));w+=(k-burn(w,a).tot)*7/KCAL_PER_KG;
+  if(dir<0&&w<=S.goal||dir>0&&w>=S.goal){out.push({i:i+1,w:S.goal,k});hit=i+1;break}out.push({i:i+1,w,k});
+  if(w<35)break}
+ return{pts:out,hit,gap0}}
 
 /* ---------- inputs ---------- */
-function writeInputs(){$('age').value=S.age;$('hcm').value=Math.round(S.hcm);$('wkg').value=+S.wkg.toFixed(1);$('gkg').value=+S.goal.toFixed(1);$('start').value=S.start;
+const pressed=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',fn(b)));
+function writeInputs(){$('dob').value=S.dob;$('hcm').value=Math.round(S.hcm);$('wkg').value=+S.wkg.toFixed(1);$('gkg').value=+S.goal.toFixed(1);$('start').value=S.start;$('bg').checked=S.bg;$('gCustom').checked=S.gCustom;
  const ti=S.hcm/2.54;$('hft').value=Math.floor(ti/12);$('hin').value=Math.round(ti%12);
  const sp=(kg,a,b)=>{const lb=kg/0.453592;$(a).value=Math.floor(lb/14);$(b).value=Math.round(lb%14)};sp(S.wkg,'wst','wlb');sp(S.goal,'gst','glb');
- $('form').classList.toggle('imp',S.units==='imp');
- document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===S.units));
- document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sex===S.sex));
- document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===S.pace));
- $('steps').value=S.steps;$('gym').value=S.gym}
-function readInputs(){S.age=+$('age').value;S.start=$('start').value||S.start;
- if(S.units==='met'){S.hcm=+$('hcm').value;S.wkg=+$('wkg').value;S.goal=+$('gkg').value}
- else{S.hcm=((+$('hft').value)*12+(+$('hin').value))*2.54;S.wkg=((+$('wst').value)*14+(+$('wlb').value))*0.453592;S.goal=((+$('gst').value)*14+(+$('glb').value))*0.453592}}
+ $('form').classList.toggle('imp',S.units==='imp');$('energy').classList.toggle('imp',S.units==='imp');
+ pressed('[data-u]',b=>b.dataset.u===S.units);pressed('[data-sex]',b=>b.dataset.sex===S.sex);pressed('[data-mode]',b=>b.dataset.mode===S.mode);
+ $('steps').value=S.steps;$('gymN').value=S.gymN;$('gymMin').value=S.gymMin;$('gymInt').value=S.gymInt;$('gymOv').value=S.gymOv||'';$('sleep').value=S.sleep;$('kcal').value=S.kcal}
+function readBody(){S.dob=$('dob').value||S.dob;S.start=$('start').value||S.start;S.bg=$('bg').checked;
+ if(S.units==='met'){S.hcm=+$('hcm').value;S.wkg=+$('wkg').value}
+ else{S.hcm=((+$('hft').value)*12+(+$('hin').value))*2.54;S.wkg=((+$('wst').value)*14+(+$('wlb').value))*0.453592}}
+function readCustomGoal(){S.goal=S.units==='met'?+$('gkg').value:((+$('gst').value)*14+(+$('glb').value))*0.453592}
+function planChanged(){if(S.goalAuto&&!S.gCustom)S.goal=defGoal();if(!S.kcalManual)S.kcal=suggested();S.plan=S.plan.map(()=>0)}
 
 /* ---------- render ---------- */
 let P,B,showAll=false;
-function render(){save();
- const bad=S.age<18?'This planner is for adults aged 18 and over. Please talk to a GP or school nurse about healthy weight.':(!(S.hcm>=120&&S.hcm<=230)||!(S.wkg>=35&&S.wkg<=300)||!(S.goal>=35))?'Check your height and weights: something looks off.':null;
- if(bad){$('big').innerHTML='<div class="warn">'+bad+'</div>';['why','kpis','legend'].forEach(i=>$(i).innerHTML='');$('chart').innerHTML='';return}
- const st=parseD(S.start),T=target(S.wkg);
- const maint=r10(bmr(S.wkg)*1.2+gymK(S.gym)+stepK(S.steps,S.wkg));
- const gb=bmi(S.goal);
- if(S.goal>=S.wkg){P={pts:[{i:0,w:S.wkg}],hit:0};B=P;
-  $('big').innerHTML='You\'re at your goal. <em>Keep it.</em>';$('why').textContent='Eating about '+fmtN(maint)+' kcal a day with your steps and gym keeps you steady. Use the strength section below to build muscle.';}
- else{P=project(S.steps,S.gym);B=project(3000,0);
-  if(P.hit){const d=addW(st,P.hit);$('big').innerHTML='You could reach <em>'+fmtW(S.goal)+'</em> by '+fmtD(d)+'.';
-   $('why').textContent=P.hit+' weeks, losing '+fmtW((S.wkg-S.goal)).replace(/^/,'')+' in total. '+(B.hit&&B.hit>P.hit?'Your steps and gym bring it '+(B.hit-P.hit)+' weeks sooner than food changes alone.':'');}
-  else{const end=P.pts[P.pts.length-1].w;$('big').innerHTML='In 3 years you\'d be at <em>'+fmtW(end)+'</em>.';$('why').textContent='Try a faster pace or more steps to reach '+fmtW(S.goal)+'.'}}
- const warn=gb<18.5?'<div class="warn">That goal is below a healthy BMI for your height ('+gb.toFixed(1)+'). Consider a goal of at least '+fmtW(18.5*(S.hcm/100)**2)+'.</div>':'';
- $('kpis').innerHTML=[[fmtN(S.goal>=S.wkg?maint:T),'kcal a day to start'],[fmtN(S.steps),'steps a day'],[S.gym+'×','gym a week'],[Math.round(1.6*S.goal)+' g','protein a day']].map(([b,s])=>'<div class="kpi"><b>'+b+'</b><span>'+s+'</span></div>').join('')+(warn?'<div style="grid-column:1/-1">'+warn+'</div>':'');
- $('legend').innerHTML='<span style="color:var(--lime)">━</span> your plan &nbsp; <span style="opacity:.6">┄</span> food changes only &nbsp; <span style="color:var(--coral)">┄</span> goal';
- draw();renderCommit(T,maint);renderWeek(T);renderJourney(st);renderStrength();renderHow(T,maint);
- $('stk1').innerHTML='<b>'+fmtN(T)+'</b> kcal · '+fmtN(S.steps)+' steps · '+S.gym+'× gym';$('stk2').innerHTML=P.hit?'Goal <b>'+fmtD(addW(st,P.hit))+'</b>':'';
+function render(){
+ const a=age(),[lo,hi]=range();$('ageTxt').textContent=a>0?'· age '+a:'';
+ $('goalbox').hidden=S.mode==='maintain';
+ $('rangeTxt').textContent='Healthy range for your height (NHS, BMI 18.5–'+upBMI()+'): '+fmtW(lo)+' to '+fmtW(hi);
+ const gr=$('goalR');gr.min=lo;gr.max=hi;gr.value=Math.min(hi,Math.max(lo,S.goal));gr.disabled=S.gCustom;
+ $('rLo').textContent=fmtW(lo);$('rHi').textContent=fmtW(hi);$('goalVal').textContent=fmtW(S.goal);$('customBox').hidden=!S.gCustom;
+ const bad=a<18?'This planner is for adults aged 18 and over. Please talk to a GP or school nurse about healthy weight.':(!(S.hcm>=120&&S.hcm<=230)||!(S.wkg>=35&&S.wkg<=300))?'Check your height and weight: something looks off.':null;
+ if(bad){$('big').innerHTML='<div class="warn">'+bad+'</div>';['why','kpis','legend','rateWarn'].forEach(i=>$(i).innerHTML='');$('chart').innerHTML='';return}
+ const st=parseD(S.start),E=burn(S.wkg),gap=S.kcal-E.tot,wk=gap*7/KCAL_PER_KG;
+ P=project();B=project({steps:3000,gym:0,sport:0});
+ const mism=S.mode==='lose'&&S.goal>=S.wkg?'Your goal is above your current weight. Choose a lower goal, or switch to Gain.':S.mode==='gain'&&S.goal<=S.wkg?'Your goal is below your current weight. Choose a higher goal, or switch to Lose.':null;
+ if(S.mode==='maintain'){const m=P.pts[P.pts.length-1].w;
+  $('big').innerHTML=Math.abs(wk)<0.05?'You\'re set to <em>hold steady</em> at '+fmtW(S.wkg)+'.':'At this rate you\'d be <em>'+fmtW(m)+'</em> in 6 months.';
+  $('why').textContent=Math.abs(wk)<0.05?'Eat about '+fmtN(E.tot)+' kcal a day with your activity and your weight stays put. Use the gym to swap fat for muscle.':'To truly maintain, eat close to '+fmtN(r10(E.tot))+' kcal a day.'}
+ else if(mism){$('big').innerHTML='Let\'s fix your goal.';$('why').textContent=mism}
+ else if(P.hit){const d=addW(st,P.hit);$('big').innerHTML='You could reach <em>'+fmtW(S.goal)+'</em> by '+fmtD(d)+'.';
+  const diff=B.hit?B.hit-P.hit:null;
+  $('why').textContent=P.hit+' weeks, '+(S.mode==='lose'?'losing ':'gaining ')+fmtW(Math.abs(S.wkg-S.goal))+' in total. '+(S.mode==='lose'?(B.hit===null?'Without your steps, gym and sport you wouldn\'t get there at this food level.':diff>0?'Your steps, gym and sport bring it '+diff+' weeks sooner.':''):(diff<0?'Your activity uses some of your extra food; eat a little more if you want it sooner.':''))}
+ else{$('big').innerHTML=S.mode==='lose'?'At '+fmtN(S.kcal)+' kcal you won\'t <em>lose</em> weight yet.':'At '+fmtN(S.kcal)+' kcal you won\'t <em>gain</em> weight yet.';
+  $('why').textContent=(S.mode==='lose'?'You burn about '+fmtN(E.tot)+' kcal a day. Eat less or move more to create a gap.':'You burn about '+fmtN(E.tot)+' kcal a day. Eat more than that to gain.')}
+ const pct=Math.abs(wk)/S.wkg*100;
+ $('rateWarn').innerHTML=S.mode==='lose'&&gap<0&&pct>1.01?'<div class="warn">That\'s over 1% of your body weight a week. Fast loss costs muscle: consider eating more (try '+fmtN(suggested())+' kcal).</div>':S.mode==='gain'&&gap>0&&pct>0.5?'<div class="warn">Gaining faster than about 0.5% a week usually adds more fat than muscle. Consider a smaller surplus.</div>':S.goal<18.5*h2()&&S.mode!=='maintain'?'<div class="warn">That goal is below a healthy BMI for your height. Consider at least '+fmtW(lo)+'.</div>':'';
+ $('kpis').innerHTML=[[fmtN(E.b),'BMR: burned at rest'],[fmtN(E.tot),'burned with activity'],[fmtN(S.kcal),'kcal to eat a day'],[(wk>0?'+':wk<0?'−':'')+fmtW(Math.abs(wk)),'per week']].map(([b,s])=>'<div class="kpi"><b>'+b+'</b><span>'+s+'</span></div>').join('');
+ $('legend').innerHTML='<span style="color:var(--lime)">━</span> your plan'+(S.mode!=='maintain'?' &nbsp; <span style="opacity:.6">┄</span> same food, no exercise &nbsp; <span style="color:var(--coral)">┄</span> goal':'');
+ draw();renderEnergy(E,gap,wk);renderCommit();renderWeek();renderJourney(st);renderStrength();renderHow(E);
+ $('stk1').innerHTML='<b>'+fmtN(S.kcal)+'</b> kcal · '+fmtN(S.steps)+' steps · '+S.gymN+'× gym';$('stk2').innerHTML=P.hit&&S.mode!=='maintain'?'Goal <b>'+fmtD(addW(st,P.hit))+'</b>':'';
 }
 function draw(){const s=$('chart'),W=s.clientWidth,H=s.clientHeight;if(!W||!P)return;
- const pts=P.pts,bp=B.pts,N=Math.max(8,pts.length-1),pad={l:W<520?12:44,r:16,t:22,b:30};
- const lo=Math.min(S.goal,...pts.map(p=>p.w))-2,hi=S.wkg+2;
- const x=i=>pad.l+(W-pad.l-pad.r)*Math.min(i,N)/N,y=w=>pad.t+(H-pad.t-pad.b)*(hi-w)/(hi-lo);
+ const pts=P.pts,bp=S.mode==='maintain'?[]:B.pts,N=Math.max(8,pts.length-1),pad={l:12,r:16,t:26,b:30};
+ const all=pts.map(p=>p.w).concat(S.mode==='maintain'?[]:[S.goal]),lo=Math.min(...all)-2,hi=Math.max(...all)+2;
+ const x=i=>pad.l+(W-pad.l-pad.r)*Math.min(i,N)/N,y=w=>pad.t+(H-pad.t-pad.b)*(hi-Math.min(hi,Math.max(lo,w)))/(hi-lo);
  const path=a=>a.filter(p=>p.i<=N).map((p,j)=>(j?'L':'M')+x(p.i).toFixed(1)+' '+y(p.w).toFixed(1)).join('');
  const st=parseD(S.start);let ticks='',lastM=-1,every=N>60?3:N>30?2:1,c=0;
- for(let i=0;i<=N;i++){const d=addW(st,i);if(d.getMonth()!==lastM){lastM=d.getMonth();if(c++%every===0)ticks+='<text x="'+x(i)+'" y="'+(H-8)+'" fill="#cfe0d9" font-size="12" text-anchor="middle">'+d.toLocaleDateString('en-GB',{month:'short'})+'</text>'}}
- if(W<420)ticks='';
- const last=pts[pts.length-1],ms=milestones().filter(m=>m.i<=N);
- s.innerHTML='<line x1="'+pad.l+'" x2="'+(W-pad.r)+'" y1="'+y(S.goal)+'" y2="'+y(S.goal)+'" stroke="#ff6b4a" stroke-dasharray="5 5" stroke-width="2"/>'+
-  '<text x="'+(W-pad.r)+'" y="'+(y(S.goal)-8)+'" fill="#ff6b4a" font-size="13" font-weight="600" text-anchor="end">Goal '+fmtW(S.goal)+'</text>'+
-  '<path d="'+path(bp)+'" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="3 5"/>'+
-  '<path d="'+path(pts)+'V'+y(lo)+'H'+x(0)+'Z" fill="#c6f432" fill-opacity=".10"/>'+
+ if(W>=420)for(let i=0;i<=N;i++){const d=addW(st,i);if(d.getMonth()!==lastM){lastM=d.getMonth();if(c++%every===0)ticks+='<text x="'+x(i)+'" y="'+(H-8)+'" fill="#cfe0d9" font-size="12" text-anchor="middle">'+d.toLocaleDateString('en-GB',{month:'short'})+'</text>'}}
+ const ms=milestones().filter(m=>m.i<=N),gl=S.mode==='maintain'?'':'<line x1="'+pad.l+'" x2="'+(W-pad.r)+'" y1="'+y(S.goal)+'" y2="'+y(S.goal)+'" stroke="#ff6b4a" stroke-dasharray="5 5" stroke-width="2"/><text x="'+(W-pad.r)+'" y="'+(y(S.goal)+(S.mode==='gain'?-8:18))+'" fill="#ff6b4a" font-size="13" font-weight="600" text-anchor="end">Goal '+fmtW(S.goal)+'</text>';
+ const ty=y(S.wkg)+(S.mode==='gain'?20:-10);
+ s.innerHTML=gl+(bp.length?'<path d="'+path(bp)+'" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="3 5"/>':'')+
   '<path d="'+path(pts)+'" fill="none" stroke="#c6f432" stroke-width="3.5" stroke-linejoin="round"/>'+
   ms.map(m=>'<circle cx="'+x(m.i)+'" cy="'+y(m.w)+'" r="5" fill="#0f3d3e" stroke="#c6f432" stroke-width="2.5"/>').join('')+
-  '<circle cx="'+x(0)+'" cy="'+y(S.wkg)+'" r="6" fill="#fff"/><text x="'+(x(0)+10)+'" y="'+(y(S.wkg)-10)+'" fill="#fff" font-size="13" font-weight="600">Today '+fmtW(S.wkg)+'</text>'+ticks}
-function milestones(){if(!P||P.pts.length<2)return[];const out=[],seen=new Set(),s0=S.wkg,b0=bmi(s0);
- const add=(i,w,t)=>{if(!seen.has(i)){seen.add(i);out.push({i,w,t:[t]})}else out.find(m=>m.i===i).t.push(t)};
- let k5=1;P.pts.forEach((p,j)=>{if(!j)return;const prev=P.pts[j-1],lost=s0-p.w;
-  if(s0-prev.w<0.05*s0&&lost>=0.05*s0)add(p.i,p.w,'5% down: blood pressure and blood sugar often start improving');
-  while(lost>=5*k5&&s0-S.goal>=5*k5){add(p.i,p.w,(S.units==='met'?5*k5+' kg':Math.round(5*k5/6.35*10)/10+' st')+' lost');k5++}
-  [30,25].forEach(c=>{if(b0>=c&&bmi(prev.w)>=c&&bmi(p.w)<c)add(p.i,p.w,'BMI under '+c)});
-  const half=s0-(s0-S.goal)/2;if(prev.w>half&&p.w<=half)add(p.i,p.w,'Halfway there');
+  '<circle cx="'+x(0)+'" cy="'+y(S.wkg)+'" r="6" fill="#fff"/><text x="'+(x(0)+10)+'" y="'+ty+'" fill="#fff" font-size="13" font-weight="600">Today '+fmtW(S.wkg)+'</text>'+ticks}
+function milestones(){if(!P||P.pts.length<2||S.mode==='maintain')return[];const out=[],s0=S.wkg,b0=bmi(s0),up=S.mode==='gain';
+ const add=(i,w,t)=>{const m=out.find(o=>o.i===i);m?m.t.push(t):out.push({i,w,t:[t]})};
+ const step=up?2:5,lim=Math.abs(S.goal-s0);let k=1;
+ const cuts=S.bg?[27.5,23]:[30,25];
+ P.pts.forEach((p,j)=>{if(!j)return;const prev=P.pts[j-1],ch=Math.abs(p.w-s0);
+  if(!up&&s0-prev.w<0.05*s0&&ch>=0.05*s0)add(p.i,p.w,'5% down: blood pressure and blood sugar often start improving');
+  while(ch>=step*k&&lim>=step*k){add(p.i,p.w,(S.units==='met'?step*k+' kg':Math.round(step*k/6.35*10)/10+' st')+(up?' gained':' lost'));k++}
+  if(!up)cuts.forEach(c=>{if(b0>=c&&bmi(prev.w)>=c&&bmi(p.w)<c)add(p.i,p.w,'BMI under '+c)});
+  if(up&&bmi(prev.w)<18.5&&bmi(p.w)>=18.5)add(p.i,p.w,'Into the healthy range');
+  const half=s0+(S.goal-s0)/2;if((prev.w-half)*(p.w-half)<=0&&prev.w!==half)add(p.i,p.w,'Halfway there');
   if(P.hit===p.i)add(p.i,p.w,'Goal reached. Hello, new you')});
  return out}
-function renderCommit(T,maint){
- const P2=S.goal<S.wkg?project(S.steps,S.gym):null;
- const kgwk=S.pace/100*S.wkg;$('paceTxt').innerHTML='About <b>'+fmtW(kgwk)+'</b> a week to start. '+(S.pace===1?'Fast. Keep protein high and lift to protect muscle.':S.pace===0.5?'Easiest to stick with, great if you have tried and stopped before.':'The sweet spot for most people.');
+const COLS={b:'#0f3d3e',life:'#5f8f86',st:'#c6f432',gy:'#ff6b4a',sp:'#f2b544'};
+function renderEnergy(E,gap,wk){
+ const rows=[['b','BMR: your body at rest',E.b],['life','Daily life (desk, chores, ~3,000 steps)',E.life],['st','Your extra steps',E.st],['gy','Gym ('+S.gymN+'× a week, daily average)',E.gy],['sp','Sports (daily average)',E.sp]];
+ $('stack').innerHTML=rows.map(([k,,v])=>'<i style="width:'+(v/E.tot*100)+'%;background:'+COLS[k]+'"></i>').join('');
+ $('erows').innerHTML=rows.map(([k,l,v])=>'<div class="erow"><span class="sw" style="background:'+COLS[k]+'"></span><span>'+l+'</span><b>'+fmtN(v)+' kcal</b></div>').join('');
+ $('burnTot').textContent=fmtN(E.tot)+' kcal';
+ const opts=S.mode==='lose'?[[0.5,'Gentle','0.5%/wk'],[0.75,'Steady','0.75%/wk'],[1,'Ambitious','1%/wk']]:S.mode==='gain'?[[0.25,'Lean','0.25%/wk'],[0.5,'Faster','0.5%/wk']]:[];
+ $('paceSeg').hidden=!opts.length;$('paceSeg').innerHTML=opts.map(([v,n,s])=>'<button type="button" data-p="'+v+'" aria-pressed="'+(pace()===v)+'">'+n+'<small>'+s+'</small></button>').join('');
+ if(document.activeElement!==$('kcal'))$('kcal').value=S.kcal;
+ const sg=suggested();$('sugTxt').innerHTML=S.kcal===sg?'This is the suggested amount for your plan. Use − and + to adjust by 100, or type your own.':'Suggested for your plan right now: <b>'+fmtN(sg)+' kcal</b>. <button type="button" class="link" id="useSug">Use suggested</button>';
+ const d=Math.abs(gap);$('gapTxt').innerHTML=Math.abs(gap)<20?'You eat about what you burn: <b>steady weight</b>.':'Daily '+(gap<0?'deficit':'surplus')+': <b>'+fmtN(d)+' kcal</b><br>That\'s about '+fmtN(d*7)+' kcal a week ≈ <b>'+(gap<0?'−':'+')+fmtW(Math.abs(wk))+'</b> a week.';
+ const u=$('useSug');if(u)u.onclick=()=>{S.kcal=sg;S.kcalManual=false;render()}}
+function renderCommit(){const w=S.wkg;
  $('stepsVal').innerHTML=fmtN(S.steps)+' <small>steps/day</small>';
- const sk=stepK(S.steps,S.wkg),kgm=sk*30/7700,tgt=S.age<60?'8,000–10,000':'6,000–8,000';
- $('stepsTxt').innerHTML='Burns roughly <b>'+fmtN(sk)+' kcal</b> a day above a desk-day, worth about <b>'+fmtW(kgm)+'</b> a month. For your age, studies see the biggest longevity gains up to <b>'+tgt+'</b> steps.';
- $('gymVal').innerHTML=S.gym+' <small>day'+(S.gym===1?'':'s')+' · '+S.gym*45+' min/week</small>';
- const g=S.gym;$('gymTxt').innerHTML=(g===0?'Start with two 30-minute sessions. Bodyweight squats and push-ups at home count.':g===1?'Great start. A second day meets the NHS guideline.':g<=3?'<b>Sweet spot.</b> Enough to keep muscle while you lose fat, and well past the 30–60 min/week linked to longer life.':'Brilliant. Plan rest days and sleep well so you recover.')+' Each session adds roughly '+fmtN(220)+' kcal.'}
-function renderWeek(T){const f=floorK();
+ const sk=stepK(S.steps,w),tgt=age()<60?'8,000–10,000':'6,000–8,000';
+ $('stepsTxt').innerHTML='Burns about <b>'+fmtN(sk)+' kcal</b> a day above a desk day, worth <b>'+fmtW(sk*30/KCAL_PER_KG)+'</b> a month. For your age, studies see the biggest longevity gains up to <b>'+tgt+'</b> steps.';
+ const gv=gymVisit(w);$('gymOv').placeholder=fmtN(gv)+' (estimated)';
+ $('gymVal').innerHTML=S.gymN+' <small>visit'+(S.gymN===1?'':'s')+' a week</small>';
+ $('gymTxt').innerHTML='About <b>'+fmtN(gv)+' kcal per visit</b>, <b>'+fmtN(gv*S.gymN)+' kcal a week</b> ≈ '+fmtW(gv*S.gymN*4.3/KCAL_PER_KG)+' a month. '+(S.gymN===0?'Start with two short sessions: bodyweight squats and push-ups at home count.':S.gymN===1?'A second visit meets the NHS strength guideline.':'Great for keeping muscle while your weight changes.');
+ $('sports').innerHTML=S.sports.map((s,i)=>'<div class="sp" data-i="'+i+'"><label class="field">Sport<select data-f="t">'+Object.entries(SPORTS).map(([k,[n]])=>'<option value="'+k+'"'+(k===s.t?' selected':'')+'>'+n+'</option>').join('')+'</select></label><label class="field">Minutes<input data-f="min" type="number" inputmode="numeric" value="'+s.min+'"></label><label class="field">× a week<input data-f="n" type="number" inputmode="numeric" value="'+s.n+'"></label><label class="field">kcal each<input data-f="kcal" type="number" inputmode="numeric" value="'+(s.kcal||'')+'" placeholder="'+fmtN(sportVisit({...s,kcal:0},w))+'"></label><button type="button" data-rm aria-label="Remove">×</button></div>').join('')||'<p class="small" style="margin:0">No sports added. Cricket, football, swimming, squash, tennis and more are in the list.</p>';
+ const wkS=S.sports.reduce((t,s)=>t+s.n*sportVisit(s,w),0);$('sportTxt').innerHTML=S.sports.length?'Sports add <b>'+fmtN(wkS)+' kcal a week</b>. Estimates use standard activity values; if your watch says different, type it in.':'Add anything you do regularly: it all counts towards your goal.';
+ $('sleepVal').innerHTML=S.sleep+' <small>hours a night</small>';
+ const q=S.sleep>=7&&S.sleep<=9?3:S.sleep>=6.5?2:1;$('sleepQ').innerHTML=[1,2,3].map(n=>'<i class="'+(n<=q?'on':'')+'"></i>').join('');
+ $('sleepTxt').innerHTML=q===3?'<b>Right in the 7–9 hour sweet spot.</b> Good sleep keeps hunger hormones calm and helps the weight you '+(S.mode==='gain'?'gain be muscle':'lose come from fat')+'.':'<b>Below 7 hours.</b> Short sleep raises hunger and, in a dieting study, meant far less of the weight lost was fat. The scale may move, but your body won\'t change as well. Protect your bedtime.'}
+function renderWeek(){const f=floorK(),T=S.kcal;
  $('weekTitle').textContent='Your repeatable week: '+fmtN(T*7)+' kcal';
  const kc=S.plan.map(a=>T+a),mx=Math.max(...kc);
  $('days').innerHTML=kc.map((k,d)=>'<div class="day" data-d="'+d+'" aria-current="'+(S.sel===d)+'" tabindex="0"><b>'+DAYS[d]+'</b><div class="bar"><i style="width:'+(k/mx*100)+'%"></i></div><span class="k">'+fmtN(k)+'</span><button type="button" data-b="-100" aria-label="100 less on '+DAYF[d]+'">−</button><button type="button" data-b="100" aria-label="100 more on '+DAYF[d]+'">+</button></div>').join('');
  const k=kc[S.sel];$('mealTitle').textContent=DAYF[S.sel]+' on a plate · '+fmtN(k)+' kcal';
  $('meals').innerHTML=[['Breakfast',.25],['Lunch',.3],['Dinner',.35],['Snack',.1]].map(([n,p])=>'<div class="meal"><span>'+n+'</span><span>'+fmtN(r10(k*p))+' kcal</span></div>').join('');
- const pr=Math.round(1.6*S.goal);$('protein').innerHTML='Aim for <b>'+pr+' g protein</b> a day: about '+Math.round(pr/3.5)+' g at each meal plus a protein snack. Half your plate veg, a quarter protein, a quarter carbs.'}
-function bump(d,delta){const f=floorK(),T=target(S.wkg),old=[...S.plan];S.plan[d]+=delta;let rest=-delta,each=r10(rest/6);
- const others=[0,1,2,3,4,5,6].filter(i=>i!==d);others.forEach((i,j)=>{const v=j===5?rest:each;S.plan[i]+=v;rest-=v});
- if(S.plan.some(a=>T+a<f)){S.plan=old;$('planMsg').textContent='That would push a day below '+fmtN(f)+' kcal, the safe floor. Try a smaller change.';return}
+ const p=protein();$('protein').innerHTML='Aim for <b>'+p.lo+'–'+p.hi+' g protein</b> a day ('+p.why+'). That\'s about '+Math.round(p.lo/3.5)+'–'+Math.round(p.hi/3.5)+' g at each of three meals plus a protein snack. Half your plate veg, a quarter protein, a quarter carbs.'}
+function protein(){const trains=S.gymN>=2||S.sports.length>0,capW=25*h2();
+ const ref=S.mode==='lose'?Math.min(S.goal,S.wkg):Math.min(S.wkg,capW);
+ const [a,b,w]=S.mode==='gain'?[1.6,2.2,'for building muscle']:trains?[1.6,2.0,'as you train regularly']:S.mode==='lose'?[1.2,1.6,'to protect muscle while you lose']:[1.0,1.2,'for everyday health'];
+ const r5=x=>Math.round(x/5)*5;return{lo:r5(a*ref),hi:r5(b*ref),why:a+'–'+b+' g per kg of '+(S.mode==='lose'?'your goal weight':ref<S.wkg?'a healthy weight for your height':'your weight')+', '+w}}
+function bump(d,delta){const f=floorK(),old=[...S.plan];S.plan[d]+=delta;let rest=-delta;const each=r10(rest/6);
+ [0,1,2,3,4,5,6].filter(i=>i!==d).forEach((i,j)=>{const v=j===5?rest:each;S.plan[i]+=v;rest-=v});
+ if(S.plan.some(a=>S.kcal+a<f)){S.plan=old;$('planMsg').textContent='That would push a day below '+fmtN(f)+' kcal, the safe floor. Try a smaller change.';return}
  $('planMsg').textContent='';render()}
 function renderJourney(st){const ms=milestones(),pts=P.pts.slice(1);
- if(!pts.length){$('jl').innerHTML='<div class="jr"><span class="n">—</span><span>No loss needed: focus on strength and steps.</span></div>';$('more').hidden=true;return}
- const rows=pts.map(p=>{const m=ms.find(x=>x.i===p.i);return'<div class="jr'+(m?' ms':'')+'"><span class="n">Wk '+p.i+'</span><span>'+fmtD(addW(st,p.i))+(m?'<span class="tag">'+m.t.join(' · ')+'</span>':'')+'</span><span class="r">'+fmtW(p.w)+'</span><span class="r lost">−'+fmtW(S.wkg-p.w)+'</span></div>'});
- const lim=12;$('jl').innerHTML=(showAll?rows:rows.slice(0,lim)).join('')+(!showAll&&rows.length>lim?ms.filter(m=>m.i>lim).map(m=>'<div class="jr ms"><span class="n">Wk '+m.i+'</span><span>'+fmtD(addW(st,m.i))+'<span class="tag">'+m.t.join(' · ')+'</span></span><span class="r">'+fmtW(m.w)+'</span><span class="r lost">−'+fmtW(S.wkg-m.w)+'</span></div>').join(''):'');
+ $('jLede').textContent=S.mode==='maintain'?'Your next six months at this plan. Small drifts add up, so check in monthly.':'Highlighted weeks are milestones worth celebrating. Weigh weekly at the same time of day: single days bounce, the trend is what counts.';
+ const row=(p,m)=>'<div class="jr'+(m?' ms':'')+'"><span class="n">Wk '+p.i+'</span><span>'+fmtD(addW(st,p.i))+' · '+fmtN(p.k)+' kcal'+(m?'<span class="tag">'+m.t.join(' · ')+'</span>':'')+'</span><span class="r">'+fmtW(p.w)+'</span><span class="r lost">'+(p.w>=S.wkg?'+':'−')+fmtW(Math.abs(S.wkg-p.w))+'</span></div>';
+ const rows=pts.map(p=>row(p,ms.find(x=>x.i===p.i))),lim=12;
+ $('jl').innerHTML=(showAll?rows:rows.slice(0,lim)).join('')+(!showAll&&rows.length>lim?ms.filter(m=>m.i>lim).map(m=>row(P.pts.find(p=>p.i===m.i),m)).join(''):'');
  $('more').hidden=rows.length<=lim;$('more').textContent=showAll?'Show milestones only':'Show every week ('+rows.length+')'}
-function renderStrength(){$('sline').innerHTML=DAYS.map((d,i)=>'<span class="dot'+(i<S.gym?' on':'')+'">'+d+'</span>').join('');
- const m=S.gym*45;$('strTxt').textContent=m===0?'Right now: no strength days. Even two short sessions a week changes how you age.':'Your '+m+' minutes a week of lifting covers the guideline'+(S.gym>=2?'':' halfway')+' and the 30–60 minute range linked to longer life.'}
-function renderHow(T,maint){$('how').innerHTML='<p>Resting burn (Mifflin–St Jeor): <b>'+fmtN(bmr(S.wkg))+' kcal</b>. A desk-based day: ×1.2. Gym: about 220 kcal per 45-minute session, spread over the week. Steps above 3,000 a day: about 0.0005 kcal per step per kg of body weight.</p><p>Your food target takes a deficit of '+S.pace+'% of body weight a week (max 1,000 kcal a day), never below '+fmtN(floorK())+' kcal. Your steps are a bonus on top, so they speed you up. Every 4 weeks the target is recalculated for your new weight. With all your activity, you would maintain at about <b>'+fmtN(maint)+' kcal</b>. Projections assume 7,700 kcal ≈ 1 kg of fat.</p>'}
+function renderStrength(){$('sline').innerHTML=DAYS.map((d,i)=>'<span class="dot'+(i<S.gymN?' on':'')+'">'+d+'</span>').join('');
+ const m=S.gymN*S.gymMin;$('strTxt').textContent=m===0?'Right now: no gym visits. Even two short sessions a week changes how you age.':'Your '+S.gymN+' visit'+(S.gymN===1?'':'s')+' a week (about '+m+' minutes) '+(S.gymN>=2?'meet':'are halfway to')+' the NHS strength guideline. For longevity, studies find most of the benefit from 30–60 minutes a week of strength work.'}
+function renderHow(E){$('how').innerHTML='<p><b>BMR</b> (Mifflin–St Jeor, age '+age()+'): <b>'+fmtN(E.b)+' kcal</b>, what you burn at complete rest. <b>Daily life</b> adds 20% for a desk-based day with about 3,000 steps.</p><p><b>Steps</b> above 3,000: about 0.0005 kcal per step per kg. <b>Gym and sports</b> use MET values from the 2024 Compendium of Physical Activities (gym '+GYM_MET[S.gymInt]+' MET at your effort level), counting only the energy above rest so nothing is double-counted. Visit length is just used for the estimate; type your own calories if your watch tracks them.</p><p><b>Projection:</b> 7,700 kcal ≈ 1 kg of body weight. Your daily gap ('+fmtN(Math.abs(P.gap0))+' kcal) is kept the same: every 4 weeks your calories are re-checked for your new weight. Suggested intakes never go below '+fmtN(floorK())+' kcal and weight loss is capped at a 1,000 kcal daily gap from food.</p>'}
 
 /* ---------- events ---------- */
-$('form').addEventListener('input',()=>{readInputs();render()});
+const bodyIds=['dob','hcm','hft','hin','wkg','wst','wlb','start'];
+bodyIds.forEach(id=>$(id).addEventListener('input',()=>{readBody();planChanged();render()}));
+$('bg').onchange=()=>{S.bg=$('bg').checked;S.goalAuto=true;planChanged();render()};
+$('goalR').oninput=e=>{S.goal=+e.target.value;S.goalAuto=false;render()};
+$('gCustom').onchange=e=>{S.gCustom=e.target.checked;if(!S.gCustom){S.goalAuto=true;planChanged()}writeInputs();render()};
+['gkg','gst','glb'].forEach(id=>$(id).addEventListener('input',()=>{readCustomGoal();render()}));
 $('form').addEventListener('submit',e=>e.preventDefault());
-document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{readInputs();S.units=b.dataset.u;writeInputs();render()});
-document.querySelectorAll('[data-sex]').forEach(b=>b.onclick=()=>{S.sex=b.dataset.sex;writeInputs();render()});
-document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.pace=+b.dataset.p;writeInputs();render()});
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{readBody();S.units=b.dataset.u;writeInputs();render()});
+document.querySelectorAll('[data-sex]').forEach(b=>b.onclick=()=>{S.sex=b.dataset.sex;planChanged();writeInputs();render()});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;S.goalAuto=true;S.gCustom=false;S.kcalManual=false;planChanged();writeInputs();render()});
+$('paceSeg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(S.mode==='lose')S.paceL=+b.dataset.p;else S.paceG=+b.dataset.p;S.kcalManual=false;S.kcal=suggested();render()});
+const setK=v=>{const f=floorK();if(v<f){S.kcal=f;$('planMsg').textContent='';$('sugTxt').innerHTML='<span style="color:var(--coral);font-weight:600">'+fmtN(f)+' kcal is the lowest this planner goes without medical supervision.</span>'}else S.kcal=Math.min(6000,r10(v));S.kcalManual=true;S.plan=S.plan.map(()=>0);render();$('kcal').value=S.kcal};
+$('kMinus').onclick=()=>setK(S.kcal-100);$('kPlus').onclick=()=>setK(S.kcal+100);
+$('kcal').addEventListener('change',e=>setK(+e.target.value||S.kcal));
 $('steps').oninput=e=>{S.steps=+e.target.value;render()};
-$('gym').oninput=e=>{S.gym=+e.target.value;render()};
-$('days').addEventListener('click',e=>{const row=e.target.closest('.day');if(!row)return;const d=+row.dataset.d;const b=e.target.closest('button');if(b){bump(d,+b.dataset.b);return}S.sel=d;render()});
+$('gymN').oninput=e=>{S.gymN=+e.target.value;render()};
+$('gymMin').oninput=e=>{S.gymMin=Math.max(0,+e.target.value||0);render()};
+$('gymInt').onchange=e=>{S.gymInt=e.target.value;render()};
+$('gymOv').oninput=e=>{S.gymOv=Math.max(0,+e.target.value||0);render()};
+$('sleep').oninput=e=>{S.sleep=+e.target.value;render()};
+$('sports').addEventListener('change',e=>{const r=e.target.closest('.sp'),f=e.target.dataset.f;if(!r||!f)return;const s=S.sports[+r.dataset.i];s[f]=f==='t'?e.target.value:Math.max(0,+e.target.value||0);if(f==='t')s.kcal=0;render()});
+$('sports').addEventListener('click',e=>{if(!e.target.closest('[data-rm]'))return;S.sports.splice(+e.target.closest('.sp').dataset.i,1);render()});
+$('addSport').onclick=()=>{S.sports.push({t:'cricket',min:60,n:1,kcal:0});render()};
+$('days').addEventListener('click',e=>{const row=e.target.closest('.day');if(!row)return;const d=+row.dataset.d,b=e.target.closest('button');if(b){bump(d,+b.dataset.b);return}S.sel=d;render()});
 $('days').addEventListener('keydown',e=>{const row=e.target.closest('.day');if(row&&e.target===row&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.sel=+row.dataset.d;render()}});
 const PRE={even:[0,0,0,0,0,0,0],weekend:[-100,-100,-100,-100,-100,250,250],friday:[-80,-80,-80,-80,480,-80,-80]};
-document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.pre],T=target(S.wkg);if(p.some(a=>T+a<floorK())){$('planMsg').textContent='Your daily target is already near the safe floor, so there is no room to shift calories between days.';return}S.plan=[...p];$('planMsg').textContent='';render()});
+document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.pre];if(p.some(a=>S.kcal+a<floorK())){$('planMsg').textContent='Your daily calories are already near the safe floor, so there is no room to shift calories between days.';return}S.plan=[...p];$('planMsg').textContent='';render()});
 $('more').onclick=()=>{showAll=!showAll;renderJourney(parseD(S.start))};
 let qi=Math.floor(Math.random()*QUOTES.length);const showQ=()=>{const q=$('quote');q.style.opacity=0;setTimeout(()=>{q.textContent='“'+QUOTES[qi]+'”';q.style.opacity=1},250)};
 $('nextQ').onclick=()=>{qi=(qi+1)%QUOTES.length;showQ()};setInterval(()=>{qi=(qi+1)%QUOTES.length;showQ()},9000);
 const ro=new ResizeObserver(draw);ro.observe($('chart'));
 const io=new IntersectionObserver(es=>{es.forEach(en=>$('sticky').classList.toggle('show',!en.isIntersecting&&window.scrollY>200))});io.observe($('result'));
-/* ---------- snapshot ---------- */
-function planFacts(){const T=target(S.wkg),st=parseD(S.start),loss=S.goal<S.wkg;const p=loss?project(S.steps,S.gym):null;
- return{T,st,goalD:p&&p.hit?fmtD(addW(st,p.hit)):null,weeks:p&&p.hit,pace:{0.5:'Gentle',0.75:'Steady',1:'Ambitious'}[S.pace]}}
-function planText(){const f=planFacts(),n=$('pname').value.trim();
- return (n?n+"'s ":'My ')+'2027 pledge\n'+'From '+fmtW(S.wkg)+' to '+fmtW(S.goal)+(f.goalD?' by '+f.goalD+' ('+f.weeks+' weeks)':'')+'\n'+
- '• '+fmtN(f.T)+' kcal a day ('+fmtN(f.T*7)+' a week)\n• '+fmtN(S.steps)+' steps a day\n• '+S.gym+' gym days a week\n• '+Math.round(1.6*S.goal)+' g protein a day\n• Pace: '+f.pace+'\nStarting '+fmtD(f.st)+'\n— Dear Future Me, New Me 2027'}
-async function makeSnap(){const f=planFacts(),n=$('pname').value.trim(),W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+
+/* ---------- snapshot and sharing ---------- */
+const SITE='https://farrukhxeeshan.github.io/new-me-2027/';
+function facts(){const st=parseD(S.start),goalD=P&&P.hit&&S.mode!=='maintain'?fmtD(addW(st,P.hit)):null;return{st,goalD,weeks:P&&P.hit}}
+function headline(){return S.mode==='maintain'?'Hold steady at '+fmtW(S.wkg):'From '+fmtW(S.wkg)+' to '+fmtW(S.goal)}
+function planText(){const f=facts(),n=$('pname').value.trim();
+ return (n?n+"'s ":'My ')+'2027 pledge\n'+headline()+(f.goalD?' by '+f.goalD+' ('+f.weeks+' weeks)':'')+'\n'+
+ '• '+fmtN(S.kcal)+' kcal a day\n• '+fmtN(S.steps)+' steps a day\n• '+S.gymN+' gym visits a week\n'+S.sports.map(s=>'• '+SPORTS[s.t][0]+' '+s.n+'× a week\n').join('')+'• '+S.sleep+' hours of sleep a night\nStarting '+fmtD(f.st)+'\n— Dear Future Me, New Me 2027 · '+SITE}
+async function makeSnap(){const f=facts(),n=$('pname').value.trim(),W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  try{await document.fonts.ready}catch(e){}
  const F=(w,s,fam)=>x.font=w+' '+s+'px '+(fam||'Archivo, Inter, sans-serif');
- x.fillStyle='#0f3d3e';x.fillRect(0,0,W,H);
- x.fillStyle='#c6f432';x.beginPath();x.arc(W-120,150,260,0,7);x.globalAlpha=.10;x.fill();x.globalAlpha=1;
+ x.fillStyle='#0f3d3e';x.fillRect(0,0,W,H);x.fillStyle='#c6f432';x.globalAlpha=.10;x.beginPath();x.arc(W-120,150,260,0,7);x.fill();x.globalAlpha=1;
  x.fillStyle='#cfe0d9';F(500,30,'Inter, sans-serif');x.fillText('Dear Future Me · New Me 2027',80,110);
  x.fillStyle='#fff';F(800,92);x.fillText(n?n+"'s":'My',80,240);x.fillStyle='#c6f432';x.fillText('2027 pledge',80,340);
- x.fillStyle='#fff';F(800,64);x.fillText(fmtW(S.wkg)+'  →  '+fmtW(S.goal),80,480);
- x.fillStyle='#cfe0d9';F(500,34,'Inter, sans-serif');x.fillText(f.goalD?'by '+f.goalD+' · '+f.weeks+' weeks':'starting '+fmtD(f.st),80,535);
- const tiles=[[fmtN(f.T),'kcal a day'],[fmtN(S.steps),'steps a day'],[S.gym+'×','gym a week'],[Math.round(1.6*S.goal)+' g','protein a day']];
- tiles.forEach(([b,s],i)=>{const tx=80+(i%2)*470,ty=610+Math.floor(i/2)*230;x.fillStyle='rgba(255,255,255,.08)';x.beginPath();x.roundRect?x.roundRect(tx,ty,450,200,28):x.rect(tx,ty,450,200);x.fill();
+ x.fillStyle='#fff';F(800,S.units==='met'?62:52);x.fillText(S.mode==='maintain'?'Hold at '+fmtW(S.wkg):fmtW(S.wkg)+'  →  '+fmtW(S.goal),80,475);
+ x.fillStyle='#cfe0d9';F(500,34,'Inter, sans-serif');x.fillText(f.goalD?'by '+f.goalD+' · '+f.weeks+' weeks':'starting '+fmtD(f.st),80,530);
+ [[fmtN(S.kcal),'kcal a day'],[fmtN(S.steps),'steps a day'],[S.gymN+'×','gym a week'],[S.sleep+' h','sleep a night']].forEach(([b,s],i)=>{const tx=80+(i%2)*470,ty=600+Math.floor(i/2)*230;x.fillStyle='rgba(255,255,255,.08)';x.beginPath();x.roundRect?x.roundRect(tx,ty,450,200,28):x.rect(tx,ty,450,200);x.fill();
   x.fillStyle='#c6f432';F(800,76);x.fillText(b,tx+36,ty+105);x.fillStyle='#e8efe9';F(500,32,'Inter, sans-serif');x.fillText(s,tx+36,ty+158)});
- x.fillStyle='#fff';F(600,38);const q='“'+QUOTES[qi]+'”',words=q.split(' ');let line='',ly=1150;const lines=[];
- words.forEach(w=>{if(x.measureText(line+w).width>900){lines.push(line);line=''}line+=w+' '});lines.push(line);lines.slice(0,2).forEach((l,i)=>x.fillText(l.trim(),80,ly+i*50));
- x.fillStyle='#ff6b4a';x.fillRect(80,1265,120,6);x.fillStyle='#cfe0d9';F(500,26,'Inter, sans-serif');x.fillText('Pace: '+f.pace+' · Plan starts '+fmtD(f.st),220,1277);
+ x.fillStyle='#fff';F(600,38);const lines=[];let line='';('“'+QUOTES[qi]+'”').split(' ').forEach(w=>{if(x.measureText(line+w).width>900){lines.push(line);line=''}line+=w+' '});lines.push(line);lines.slice(0,2).forEach((l,i)=>x.fillText(l.trim(),80,1140+i*50));
+ x.fillStyle='#ff6b4a';x.fillRect(80,1265,120,6);x.fillStyle='#cfe0d9';F(500,26,'Inter, sans-serif');x.fillText(S.sports.length?'+ '+S.sports.map(s=>SPORTS[s.t][0]).join(', '):'Plan starts '+fmtD(f.st),220,1277);
  const url=c.toDataURL('image/png');
- $('snap').innerHTML='<div style="display:grid;gap:12px;justify-items:center"><img alt="Your 2027 pledge snapshot" src="'+url+'"><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" id="shImg" type="button">Share image</button><a class="btn alt" id="dl" href="'+url+'" download="my-2027-pledge.png" style="display:inline-flex;align-items:center;text-decoration:none">Download</a></div><span class="small">On a phone, you can also press and hold the image to save it to Photos.</span></div>';
- $('shImg').onclick=async()=>{try{const blob=await (await fetch(url)).blob();const file=new File([blob],'my-2027-pledge.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My 2027 pledge',text:'My 2027 new me plan. Make yours: '+SITE});}
+ $('snap').innerHTML='<div style="display:grid;gap:12px;justify-items:center"><img alt="Your 2027 pledge snapshot" src="'+url+'"><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" id="shImg" type="button">Share image</button><a class="btn alt" href="'+url+'" download="my-2027-pledge.png" style="display:inline-flex;align-items:center;text-decoration:none">Download</a></div><span class="small">On a phone, you can also press and hold the image to save it to Photos.</span></div>';
+ $('shImg').onclick=async()=>{try{const blob=await (await fetch(url)).blob(),file=new File([blob],'my-2027-pledge.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'My 2027 pledge',text:'My 2027 new me plan. Make yours: '+SITE});
   else $('snapMsg').textContent='Sharing images isn\'t supported here. Use Download, or press and hold the image.'}catch(e){if(e.name!=='AbortError')$('snapMsg').textContent='Sharing isn\'t available here. Use Download, or press and hold the image.'}};
  $('snapMsg').textContent='Snapshot ready. It lives only on this page until you save it.'}
 $('mkSnap').onclick=makeSnap;
-const SITE='https://farrukhxeeshan.github.io/new-me-2027/';
-$('shareSite').onclick=async()=>{const d={title:'2027: the new me plan',text:'Free planner: your calories, steps, gym days and the week you reach your goal. No data stored.',url:SITE};
+$('cpPlan').onclick=async()=>{try{await navigator.clipboard.writeText(planText());$('snapMsg').textContent='Plan copied. Paste it into notes or a message.'}catch(e){$('snapMsg').textContent='Copy is blocked here. Use the snapshot image instead.'}};
+$('shareSite').onclick=async()=>{const d={title:'2027: the new me plan',text:'Free planner: your calories, steps, gym and sport, and the week you reach your goal. No data stored.',url:SITE};
  try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(SITE);$('snapMsg').textContent='Link copied: '+SITE}catch(e){$('snapMsg').textContent='Share this link: '+SITE}};
-$('cpPlan').onclick=async()=>{try{await navigator.clipboard.writeText(planText());$('snapMsg').textContent='Plan copied. Paste it into notes or a message.'}catch(e){$('snapMsg').textContent='Copy is blocked here. Use the snapshot image instead.'}};
-writeInputs();render();showQ();
+
+planChanged();writeInputs();render();showQ();
 }
 </script>
 </body>
