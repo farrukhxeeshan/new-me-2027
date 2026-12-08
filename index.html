@@ -71,7 +71,8 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offs
 .form{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;display:grid;gap:14px;box-shadow:0 18px 40px #0003}
 .q{font-family:Archivo;font-weight:800;font-size:17px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.imp-only{display:none}.imp .imp-only{display:grid}.imp .met-only{display:none}
+.h-ft,.w-st{display:none}.hft .h-ft,.wst .w-st{display:grid}.hft .h-cm,.wst .w-kg{display:none}
+.urow{display:flex;justify-content:space-between;align-items:center;gap:10px}.urow .seg{flex:0 0 auto;padding:3px}.urow .seg button{min-height:36px;padding:2px 12px;font-size:14px;white-space:nowrap}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:500}.check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--deep)}
 .goalbox{background:var(--soft);border-radius:14px;padding:14px;display:grid;gap:8px}
 .goalbox .gv{font-family:Archivo;font-weight:800;font-size:30px;line-height:1}
@@ -100,15 +101,14 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offs
    <form class="form" id="form" autocomplete="off">
     <div class="q">What do you want in 2027?</div>
     <div class="seg" role="group" aria-label="Goal type"><button type="button" data-mode="lose">Lose weight</button><button type="button" data-mode="maintain">Maintain</button><button type="button" data-mode="gain">Gain weight</button></div>
-    <div class="pair">
-     <div class="seg" role="group" aria-label="Sex"><button type="button" data-sex="m">Male</button><button type="button" data-sex="f">Female</button></div>
-     <div class="seg" role="group" aria-label="Units"><button type="button" data-u="met">kg·cm</button><button type="button" data-u="imp">st·ft</button></div>
-    </div>
+    <div class="seg" role="group" aria-label="Sex"><button type="button" data-sex="m">Male</button><button type="button" data-sex="f">Female</button></div>
     <label class="field"><span>Date of birth <span class="small" id="ageTxt" style="font-weight:400"></span></span><input id="dob" type="date" value="1990-06-15"></label>
-    <label class="field met-only">Height (cm)<input id="hcm" type="number" inputmode="decimal" value="175"></label>
-    <div class="imp-only pair"><label class="field">Height ft<input id="hft" type="number" inputmode="numeric"></label><label class="field">in<input id="hin" type="number" inputmode="numeric"></label></div>
-    <label class="field met-only">Weight today (kg)<input id="wkg" type="number" inputmode="decimal" step="0.1" value="100"></label>
-    <div class="imp-only pair"><label class="field">Weight st<input id="wst" type="number" inputmode="numeric"></label><label class="field">lb<input id="wlb" type="number" inputmode="decimal"></label></div>
+    <div class="urow"><span class="q" style="font-size:15px">Height</span><div class="seg" role="group" aria-label="Height units"><button type="button" data-hu="cm">cm</button><button type="button" data-hu="ft">ft &amp; in</button></div></div>
+    <label class="field h-cm" style="margin-top:-6px">Height (cm)<input id="hcm" type="number" inputmode="decimal" value="175"></label>
+    <div class="h-ft pair" style="margin-top:-6px"><label class="field">Feet<input id="hft" type="number" inputmode="numeric"></label><label class="field">Inches<input id="hin" type="number" inputmode="numeric"></label></div>
+    <div class="urow"><span class="q" style="font-size:15px">Weight</span><div class="seg" role="group" aria-label="Weight units"><button type="button" data-wu="kg">kg</button><button type="button" data-wu="st">st &amp; lb</button></div></div>
+    <label class="field w-kg" style="margin-top:-6px">Weight today (kg)<input id="wkg" type="number" inputmode="decimal" step="0.1" value="100"></label>
+    <div class="w-st pair" style="margin-top:-6px"><label class="field">Stone<input id="wst" type="number" inputmode="numeric"></label><label class="field">Pounds<input id="wlb" type="number" inputmode="decimal" step="0.1"></label></div>
     <label class="check"><input type="checkbox" id="bg"><span>My family background is South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean <span class="small">(the NHS uses a lower healthy range)</span></span></label>
     <div class="goalbox" id="goalbox">
      <div class="small" id="rangeTxt"></div>
@@ -117,8 +117,8 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offs
      <div class="rng"><span id="rLo"></span><span id="rHi"></span></div>
      <label class="check"><input type="checkbox" id="gCustom"><span>I want a different goal weight</span></label>
      <div id="customBox" hidden>
-      <label class="field met-only">Goal weight (kg)<input id="gkg" type="number" inputmode="decimal" step="0.1"></label>
-      <div class="imp-only pair"><label class="field">Goal st<input id="gst" type="number" inputmode="numeric"></label><label class="field">lb<input id="glb" type="number" inputmode="decimal"></label></div>
+      <label class="field w-kg">Goal weight (kg)<input id="gkg" type="number" inputmode="decimal" step="0.1"></label>
+      <div class="w-st pair"><label class="field">Goal st<input id="gst" type="number" inputmode="numeric"></label><label class="field">lb<input id="glb" type="number" inputmode="decimal"></label></div>
      </div>
     </div>
     <label class="field">Start date<input id="start" type="date" value="2027-01-01"></label>
@@ -339,7 +339,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;m
 summary{cursor:pointer;padding:16px 18px;font-weight:600;min-height:44px;list-style-position:inside}
 details>div{padding:0 18px 16px;color:var(--mute);max-width:75ch}
 footer{border-top:1px solid var(--line)}footer a{color:inherit}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--deep);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;gap:10px;font-size:14px;transform:translateY(110%);transition:transform .3s;z-index:5;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--deep);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:13px;transform:translateY(110%);transition:transform .3s;z-index:5;padding-bottom:max(10px,env(safe-area-inset-bottom))}
 .sticky.show{transform:none}.sticky b{color:var(--lime)}
 </style>
 <section class="band" id="more-info">
@@ -375,7 +375,7 @@ const QUOTES=["You don't need a new life. You need a new Tuesday, repeated.","Mi
 const SPORTS={cricket:['Cricket',5.0],football:['Football',7.0],swimming:['Swimming',7.0],squash:['Squash',7.3],tennis:['Tennis',7.3],badminton:['Badminton',5.5],padel:['Padel',6.0],basketball:['Basketball',6.5],running:['Running',9.0],cycling:['Cycling',7.0],other:['Other',5.0]};
 const GYM_MET={light:3.5,mod:5.0,hard:6.0};
 const KCAL_PER_KG=7700;
-const S={mode:'lose',units:'met',sex:'m',dob:'1990-06-15',hcm:175,wkg:100,bg:false,goal:83,goalAuto:true,gCustom:false,start:'2027-01-01',paceL:0.75,paceG:0.25,steps:8000,gymN:3,gymMin:60,gymInt:'mod',gymOv:0,sports:[{t:'football',min:60,n:1,kcal:0}],sleep:7.5,kcal:0,kcalManual:false,plan:[0,0,0,0,0,0,0],sel:0};
+const S={mode:'lose',hu:'cm',wu:'kg',sex:'m',dob:'1990-06-15',hcm:175,wkg:100,bg:false,goal:83,goalAuto:true,gCustom:false,start:'2027-01-01',paceL:0.75,paceG:0.25,steps:8000,gymN:3,gymMin:60,gymInt:'mod',gymOv:0,sports:[{t:'football',min:60,n:1,kcal:0}],sleep:7.5,kcal:0,kcalManual:false,plan:[0,0,0,0,0,0,0],sel:0};
 const r10=x=>Math.round(x/10)*10,fmtN=x=>Math.round(x).toLocaleString('en-GB'),h2=()=>(S.hcm/100)**2;
 const floorK=()=>S.sex==='m'?1500:1200;
 const parseD=s=>{const [y,m,d]=(s||'2027-01-01').split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
@@ -384,7 +384,7 @@ const bmr=w=>10*w+6.25*S.hcm-5*age()+(S.sex==='m'?5:-161);
 const bmi=w=>w/h2();
 const upBMI=()=>S.bg?22.9:24.9;
 const range=()=>[Math.ceil(18.5*h2()*2)/2,Math.floor(upBMI()*h2()*2)/2];
-const fmtW=kg=>{if(S.units==='met')return kg.toFixed(1)+' kg';const lb=Math.abs(kg)/0.453592;let st=Math.floor(lb/14),l=Math.round(lb-st*14);if(l===14){st++;l=0}return(kg<0?'−':'')+st+' st '+l+' lb'};
+const fmtW=kg=>{if(S.wu==='kg')return kg.toFixed(1)+' kg';const lb=Math.abs(kg)/0.453592;let st=Math.floor(lb/14),l=Math.round(lb-st*14);if(l===14){st++;l=0}return(kg<0?'−':'')+st+' st '+l+' lb'};
 const fmtD=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const addW=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+7*n);
 /* activity burns (net of resting, so they add on top of BMR) */
@@ -409,15 +409,15 @@ function project(a){let w=S.wkg;const gap0=burn(w,a).tot-S.kcal,out=[{i:0,w,k:S.
 /* ---------- inputs ---------- */
 const pressed=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',fn(b)));
 function writeInputs(){$('dob').value=S.dob;$('hcm').value=Math.round(S.hcm);$('wkg').value=+S.wkg.toFixed(1);$('gkg').value=+S.goal.toFixed(1);$('start').value=S.start;$('bg').checked=S.bg;$('gCustom').checked=S.gCustom;
- const ti=S.hcm/2.54;$('hft').value=Math.floor(ti/12);$('hin').value=Math.round(ti%12);
- const sp=(kg,a,b)=>{const lb=kg/0.453592;$(a).value=Math.floor(lb/14);$(b).value=Math.round(lb%14)};sp(S.wkg,'wst','wlb');sp(S.goal,'gst','glb');
- $('form').classList.toggle('imp',S.units==='imp');$('energy').classList.toggle('imp',S.units==='imp');
- pressed('[data-u]',b=>b.dataset.u===S.units);pressed('[data-sex]',b=>b.dataset.sex===S.sex);pressed('[data-mode]',b=>b.dataset.mode===S.mode);
+ const ti=S.hcm/2.54;let ft=Math.floor(ti/12),inch=Math.round(ti-ft*12);if(inch===12){ft++;inch=0}$('hft').value=ft;$('hin').value=inch;
+ const sp=(kg,a,b)=>{const lb=kg/0.453592;let st=Math.floor(lb/14),l=Math.round((lb-st*14)*10)/10;if(l>=14){st++;l=0}$(a).value=st;$(b).value=l};sp(S.wkg,'wst','wlb');sp(S.goal,'gst','glb');
+ $('form').classList.toggle('hft',S.hu==='ft');$('form').classList.toggle('wst',S.wu==='st');
+ pressed('[data-hu]',b=>b.dataset.hu===S.hu);pressed('[data-wu]',b=>b.dataset.wu===S.wu);pressed('[data-sex]',b=>b.dataset.sex===S.sex);pressed('[data-mode]',b=>b.dataset.mode===S.mode);
  $('steps').value=S.steps;$('gymN').value=S.gymN;$('gymMin').value=S.gymMin;$('gymInt').value=S.gymInt;$('gymOv').value=S.gymOv||'';$('sleep').value=S.sleep;$('kcal').value=S.kcal}
 function readBody(){S.dob=$('dob').value||S.dob;S.start=$('start').value||S.start;S.bg=$('bg').checked;
- if(S.units==='met'){S.hcm=+$('hcm').value;S.wkg=+$('wkg').value}
- else{S.hcm=((+$('hft').value)*12+(+$('hin').value))*2.54;S.wkg=((+$('wst').value)*14+(+$('wlb').value))*0.453592}}
-function readCustomGoal(){S.goal=S.units==='met'?+$('gkg').value:((+$('gst').value)*14+(+$('glb').value))*0.453592}
+ S.hcm=S.hu==='cm'?+$('hcm').value:((+$('hft').value)*12+(+$('hin').value))*2.54;
+ S.wkg=S.wu==='kg'?+$('wkg').value:((+$('wst').value)*14+(+$('wlb').value))*0.453592}
+function readCustomGoal(){S.goal=S.wu==='kg'?+$('gkg').value:((+$('gst').value)*14+(+$('glb').value))*0.453592}
 function planChanged(){if(S.goalAuto&&!S.gCustom)S.goal=defGoal();if(!S.kcalManual)S.kcal=suggested();S.plan=S.plan.map(()=>0)}
 
 /* ---------- render ---------- */
@@ -468,7 +468,7 @@ function milestones(){if(!P||P.pts.length<2||S.mode==='maintain')return[];const 
  const cuts=S.bg?[27.5,23]:[30,25];
  P.pts.forEach((p,j)=>{if(!j)return;const prev=P.pts[j-1],ch=Math.abs(p.w-s0);
   if(!up&&s0-prev.w<0.05*s0&&ch>=0.05*s0)add(p.i,p.w,'5% down: blood pressure and blood sugar often start improving');
-  while(ch>=step*k&&lim>=step*k){add(p.i,p.w,(S.units==='met'?step*k+' kg':Math.round(step*k/6.35*10)/10+' st')+(up?' gained':' lost'));k++}
+  while(ch>=step*k&&lim>=step*k){add(p.i,p.w,(S.wu==='kg'?step*k+' kg':Math.round(step*k/6.35*10)/10+' st')+(up?' gained':' lost'));k++}
   if(!up)cuts.forEach(c=>{if(b0>=c&&bmi(prev.w)>=c&&bmi(p.w)<c)add(p.i,p.w,'BMI under '+c)});
   if(up&&bmi(prev.w)<18.5&&bmi(p.w)>=18.5)add(p.i,p.w,'Into the healthy range');
   const half=s0+(S.goal-s0)/2;if((prev.w-half)*(p.w-half)<=0&&prev.w!==half)add(p.i,p.w,'Halfway there');
@@ -531,7 +531,8 @@ $('goalR').oninput=e=>{S.goal=+e.target.value;S.goalAuto=false;render()};
 $('gCustom').onchange=e=>{S.gCustom=e.target.checked;if(!S.gCustom){S.goalAuto=true;planChanged()}writeInputs();render()};
 ['gkg','gst','glb'].forEach(id=>$(id).addEventListener('input',()=>{readCustomGoal();render()}));
 $('form').addEventListener('submit',e=>e.preventDefault());
-document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{readBody();S.units=b.dataset.u;writeInputs();render()});
+document.querySelectorAll('[data-hu]').forEach(b=>b.onclick=()=>{S.hu=b.dataset.hu;writeInputs();render()});
+document.querySelectorAll('[data-wu]').forEach(b=>b.onclick=()=>{S.wu=b.dataset.wu;writeInputs();render()});
 document.querySelectorAll('[data-sex]').forEach(b=>b.onclick=()=>{S.sex=b.dataset.sex;planChanged();writeInputs();render()});
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;S.goalAuto=true;S.gCustom=false;S.kcalManual=false;planChanged();writeInputs();render()});
 $('paceSeg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(S.mode==='lose')S.paceL=+b.dataset.p;else S.paceG=+b.dataset.p;S.kcalManual=false;S.kcal=suggested();render()});
@@ -570,7 +571,7 @@ async function makeSnap(){const f=facts(),n=$('pname').value.trim(),W=1080,H=135
  x.fillStyle='#0f3d3e';x.fillRect(0,0,W,H);x.fillStyle='#c6f432';x.globalAlpha=.10;x.beginPath();x.arc(W-120,150,260,0,7);x.fill();x.globalAlpha=1;
  x.fillStyle='#cfe0d9';F(500,30,'Inter, sans-serif');x.fillText('Dear Future Me · New Me 2027',80,110);
  x.fillStyle='#fff';F(800,92);x.fillText(n?n+"'s":'My',80,240);x.fillStyle='#c6f432';x.fillText('2027 pledge',80,340);
- x.fillStyle='#fff';F(800,S.units==='met'?62:52);x.fillText(S.mode==='maintain'?'Hold at '+fmtW(S.wkg):fmtW(S.wkg)+'  →  '+fmtW(S.goal),80,475);
+ x.fillStyle='#fff';F(800,S.wu==='kg'?62:52);x.fillText(S.mode==='maintain'?'Hold at '+fmtW(S.wkg):fmtW(S.wkg)+'  →  '+fmtW(S.goal),80,475);
  x.fillStyle='#cfe0d9';F(500,34,'Inter, sans-serif');x.fillText(f.goalD?'by '+f.goalD+' · '+f.weeks+' weeks':'starting '+fmtD(f.st),80,530);
  [[fmtN(S.kcal),'kcal a day'],[fmtN(S.steps),'steps a day'],[S.gymN+'×','gym a week'],[S.sleep+' h','sleep a night']].forEach(([b,s],i)=>{const tx=80+(i%2)*470,ty=600+Math.floor(i/2)*230;x.fillStyle='rgba(255,255,255,.08)';x.beginPath();x.roundRect?x.roundRect(tx,ty,450,200,28):x.rect(tx,ty,450,200);x.fill();
   x.fillStyle='#c6f432';F(800,76);x.fillText(b,tx+36,ty+105);x.fillStyle='#e8efe9';F(500,32,'Inter, sans-serif');x.fillText(s,tx+36,ty+158)});
