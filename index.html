@@ -589,6 +589,11 @@ $('shareSite').onclick=async()=>{const d={title:'2027: the new me plan',text:'Fr
  try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(SITE);$('snapMsg').textContent='Link copied: '+SITE}catch(e){$('snapMsg').textContent='Share this link: '+SITE}};
 
+/* stop the browser restoring old control values that would disagree with the plan */
+document.querySelectorAll('input,select').forEach(el=>el.setAttribute('autocomplete','off'));
+const resync=()=>{writeInputs();render()};
+window.addEventListener('pageshow',resync);window.addEventListener('load',resync);
+['steps','gymN','sleep'].forEach(id=>$(id).addEventListener('change',e=>$(id).dispatchEvent(new Event('input'))));
 planChanged();writeInputs();render();showQ();
 }
 </script>
