@@ -651,7 +651,7 @@ planChanged();writeInputs();render();showQ();
 <script>
 {
 /* show the public counter only once it's worth showing off */
-const MIN_TO_SHOW=100,el=document.getElementById('visits');
+const MIN_TO_SHOW=1,el=document.getElementById('visits');
 fetch('https://dearfuturemehealth.goatcounter.com/counter/TOTAL.json')
  .then(r=>r.ok?r.json():Promise.reject())
  .then(d=>{const n=parseInt(String(d.count).replace(/\D/g,''),10);if(n>=MIN_TO_SHOW){el.innerHTML='<b style="color:#c6f432;font-weight:600">'+n.toLocaleString('en-GB')+'</b> visits from people planning a better 2027';el.hidden=false}})
