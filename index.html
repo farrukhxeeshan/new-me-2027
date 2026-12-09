@@ -647,16 +647,21 @@ planChanged();writeInputs();render();showQ();
 }
 </script>
 <!-- Anonymous visit counting: no cookies, no personal data -->
-<script data-goatcounter="https://dearfuturemehealth.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 {
-/* show the public counter only once it's worth showing off */
-const MIN_TO_SHOW=1,el=document.getElementById('visits');
-fetch('https://dearfuturemehealth.goatcounter.com/counter/TOTAL.json')
- .then(r=>r.ok?r.json():Promise.reject())
- .then(d=>{const n=parseInt(String(d.count).replace(/\D/g,''),10);if(n>=MIN_TO_SHOW){el.innerHTML='<b style="color:#c6f432;font-weight:600">'+n.toLocaleString('en-GB')+'</b> visits from people planning a better 2027';el.hidden=false}})
- .catch(()=>{});
+/* visitor number under the headline, following GoatCounter's documented JSON method */
+const el=document.getElementById('visits'),GC='https://dearfuturemehealth.goatcounter.com/counter/';
+const line=n=>'<b style="color:#c6f432;font-weight:600">'+n+'</b> '+(n==='1'?'visit':'visits')+' from people planning a better 2027';
+el.innerHTML='Counting visitors…';el.hidden=false;
+const get=async u=>{try{const r=await fetch(u);if(!r.ok)return null;const d=await r.json();return d&&d.count!=null?String(d.count):null}catch(e){return null}};
+async function load(path){
+ for(const u of [GC+'TOTAL.json',GC+encodeURIComponent(path)+'.json']){const c=await get(u);if(c){el.innerHTML=line(c);return}}
+ el.innerHTML='Be one of the first to plan your 2027 here';}
+let tries=0;const t=setInterval(()=>{tries++;const gc=window.goatcounter;
+ if(gc&&gc.get_data){clearInterval(t);let path=location.pathname;try{path=gc.get_data().p||path}catch(e){}setTimeout(()=>load(path),1500)}
+ else if(tries>50){clearInterval(t);load(location.pathname)}},100);
 }
 </script>
+<script data-goatcounter="https://dearfuturemehealth.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
