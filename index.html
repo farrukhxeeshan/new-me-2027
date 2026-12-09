@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New Me 2027</title>
-<meta name="claude:search" content="A free, private health planner for a new-year fresh start. Choose to lose, maintain or gain weight, enter your birthday, height and weight, pick a goal inside the NHS healthy weight range, then set daily calories, steps, gym visits, sports and sleep to see your daily energy balance and the week you reach your goal. Deep teal and lime design with a live journey chart, weekly calorie planner, milestones and a pledge snapshot image. No data is stored.">
-<meta name="description" content="Free 2027 health planner: lose, maintain or gain weight. Your BMR, daily calories, steps, gym, sport and sleep, and the week you'll reach your goal. No sign-up, no data stored.">
+<meta name="claude:search" content="A free, private health planner for a new-year fresh start. Choose to lose, maintain or gain weight, enter your birthday, height and weight, pick a goal inside the NHS healthy weight range, then set daily calories, steps, gym visits, sports and sleep to see your daily energy balance and the week you reach your goal. Deep teal and lime design with a live journey chart, weekly calorie planner, milestones and a pledge snapshot image. Nothing you type is stored; visits are counted anonymously.">
+<meta name="description" content="Free 2027 health planner: lose, maintain or gain weight. Your BMR, daily calories, steps, gym, sport and sleep, and the week you'll reach your goal. No sign-up, nothing you type is stored.">
 <meta name="theme-color" content="#0f3d3e">
 <link rel="canonical" href="https://farrukhxeeshan.github.io/new-me-2027/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dear Future Me">
 <meta property="og:url" content="https://farrukhxeeshan.github.io/new-me-2027/">
 <meta property="og:title" content="2027: the new me plan">
-<meta property="og:description" content="Your calories, steps and gym days, and the week you'll reach your goal. Free, no sign-up, no data stored.">
+<meta property="og:description" content="Your calories, steps and gym days, and the week you'll reach your goal. Free, no sign-up, nothing you type is stored.">
 <meta property="og:image" content="https://farrukhxeeshan.github.io/new-me-2027/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="2027: the new me plan, with a weight line falling to a goal">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2027: the new me plan">
-<meta name="twitter:description" content="Your calories, steps and gym days, and the week you'll reach your goal. Free, no data stored.">
+<meta name="twitter:description" content="Your calories, steps and gym days, and the week you'll reach your goal. Free, nothing you type is stored.">
 <meta name="twitter:image" content="https://farrukhxeeshan.github.io/new-me-2027/og-image.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -94,9 +94,11 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offs
 </style>
 <header class="band hero">
  <div class="wrap">
-  <div class="top"><div class="brand">Dear Future Me<small>by Farrukh</small></div><div class="priv">Free · No data is stored or sent anywhere</div></div>
+  <div class="top"><div class="brand">Dear Future Me<small>by Farrukh</small></div><div class="priv">Free · Nothing you type is stored or sent anywhere</div></div>
   <h1>2027: the <span>new me</span> plan.</h1>
-  <p class="sub">Tell us where you are today. We'll show what your body burns, how much to eat, how much to move, and the week you'll arrive.</p>
+  <p class="sub" style="margin-bottom:10px">Tell us where you are today. We'll show what your body burns, how much to eat, how much to move, and the week you'll arrive.</p>
+  <p id="visits" hidden style="margin:0 0 24px;font-size:15px;color:#cfe0d9"></p>
+  <div style="height:18px"></div>
   <div class="hgrid">
    <form class="form" id="form" autocomplete="off">
     <div class="q">What do you want in 2027?</div>
@@ -361,7 +363,7 @@ footer{border-top:1px solid var(--line)}footer a{color:inherit}
 
 <footer class="band">
  <div class="wrap small">
-  <p><b>No data is stored.</b> Everything is calculated on your own device. Nothing you type is saved, tracked or sent anywhere, and it's all gone when you close the page. Your snapshot image exists only when you save it yourself.</p>
+  <p><b>Nothing you type is stored.</b> Everything is calculated on your own device. Your details are never saved or sent anywhere, and they're gone when you close the page. We count visits anonymously with GoatCounter, which uses no cookies and keeps no personal data. Your snapshot image exists only when you save it yourself.</p>
   <p><b>Educational, not medical advice.</b> Projections are estimates from standard formulas; real bodies vary.</p>
   <p>Sources: <a href="https://www.nhs.uk/conditions/obesity/diagnosis/">NHS: obesity and BMI</a> · <a href="https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity">NICE NG246 BMI thresholds</a> · <a href="https://pacompendium.com/">2024 Compendium of Physical Activities</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20921542/">Nedeltcheva et al., Ann Intern Med 2010 (sleep)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35228201/">Momma et al., Br J Sports Med 2022</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35247352/">Paluch et al., Lancet Public Health 2022</a> · <a href="https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/">NHS activity guidelines</a> · Mifflin–St Jeor equation (1990) for BMR.</p>
   <p>Dear Future Me, by Farrukh</p>
@@ -642,6 +644,18 @@ const resync=()=>{writeInputs();render()};
 window.addEventListener('pageshow',resync);window.addEventListener('load',resync);
 ['steps','gymN','sleep'].forEach(id=>$(id).addEventListener('change',e=>$(id).dispatchEvent(new Event('input'))));
 planChanged();writeInputs();render();showQ();
+}
+</script>
+<!-- Anonymous visit counting: no cookies, no personal data -->
+<script data-goatcounter="https://dearfuturemehealth.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+{
+/* show the public counter only once it's worth showing off */
+const MIN_TO_SHOW=100,el=document.getElementById('visits');
+fetch('https://dearfuturemehealth.goatcounter.com/counter/TOTAL.json')
+ .then(r=>r.ok?r.json():Promise.reject())
+ .then(d=>{const n=parseInt(String(d.count).replace(/\D/g,''),10);if(n>=MIN_TO_SHOW){el.innerHTML='<b style="color:#c6f432;font-weight:600">'+n.toLocaleString('en-GB')+'</b> visits from people planning a better 2027';el.hidden=false}})
+ .catch(()=>{});
 }
 </script>
 </body>
